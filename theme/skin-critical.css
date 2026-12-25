@@ -1,5 +1,4 @@
 
-/* uj-font-fallback: metric-matched fallbacks so the web-font swap does not shift layout (CLS) */
 @font-face{font-family:'Inter Fallback';src:local('Arial'),local('ArialMT'),local('Roboto'),local('Helvetica');size-adjust:106.53%;ascent-override:90.94%;descent-override:22.64%;line-gap-override:0%}
 @font-face{font-family:'Playfair Fallback';src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Noto Serif'),local('Times');size-adjust:104.64%;ascent-override:103.4%;descent-override:23.99%;line-gap-override:0%}
 :root{
@@ -36,13 +35,22 @@
 --container:1320px;
 --sidebar:320px;
 }
-/* Reset */
+body.dark{
+--cream:#0f0e2e;
+--cream-warm:#16143a;
+--paper:#1a1745;
+--ink:#e8e4f3;
+--ink-soft:#c5bedd;
+--muted:#9b94b8;
+--hairline:rgba(232,228,243,.10);
+--hairline-strong:rgba(232,228,243,.20);
+--shadow-sm:0 2px 8px rgba(0,0,0,.30);
+--shadow-md:0 8px 24px rgba(0,0,0,.40);
+--shadow-lg:0 20px 48px rgba(0,0,0,.55);
+}
 *,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);font-size:16px;line-height:1.7;color:var(--ink);background:var(--cream);transition:background .3s ease,color .3s ease;overflow-x:hidden}
-/* ============ PERFORMANCE: reduced-motion + animation control ============ */
-/* Respect the OS "reduce motion" setting &#8212; kills the 179 decorative
-animations for users who need it (accessibility + battery + paint). */
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{
 animation-duration:.01ms !important;
@@ -51,32 +59,37 @@ transition-duration:.08ms !important;
 scroll-behavior:auto !important;
 }
 }
-/* On small screens, stop infinite/looping decorative animations
-(twinkle, glow, float, pulse, shimmer) &#8212; they drain mobile battery
-and add continuous paint cost. One-shot entrance animations stay. */
 @media(max-width:640px){
-.welcome-banner::before,[class*="glow"],[class*="float"]{
+.welcome-banner::before,
+[class*="twinkle"],[class*="glow"],[class*="float"]{
 animation:none !important;
 }
 }
-/* ============ END PERFORMANCE BLOCK ============ */
-/* Subtle starfield in dark mode */
+body.dark{background:linear-gradient(180deg,var(--cosmos-deep) 0%,#0a0920 100%);background-attachment:fixed}
+body.dark::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+background-image:
+radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.5),transparent),
+radial-gradient(1px 1px at 60% 70%,rgba(245,185,66,.4),transparent),
+radial-gradient(2px 2px at 80% 20%,rgba(255,255,255,.3),transparent),
+radial-gradient(1px 1px at 30% 80%,rgba(184,163,224,.4),transparent),
+radial-gradient(1px 1px at 90% 50%,rgba(255,255,255,.3),transparent),
+radial-gradient(2px 2px at 10% 60%,rgba(245,185,66,.3),transparent);
+background-size:100% 100%;
+opacity:.6;
+}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--purple);text-decoration:none;transition:color .2s ease,opacity .2s ease}
 a:hover{color:var(--coral)}
-button,input,select{font-family:inherit}
+button,input,textarea,select{font-family:inherit}
 ::selection{background:var(--gold);color:var(--cosmos)}
-/* Typography */
-h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--ink);line-height:1.25;letter-spacing:-.01em}
+h1,h2,h3,h4,h5,h6{font-family:var(--serif);font-weight:600;color:var(--ink);line-height:1.25;letter-spacing:-.01em}
 h1{font-size:clamp(1.8rem,3vw,2.6rem)}
 h2{font-size:clamp(1.5rem,2.5vw,2rem)}
 h3{font-size:1.4rem}
-/* Container */
+h4{font-size:1.15rem}
 .container{width:100%;max-width:var(--container);margin:0 auto;padding:0 20px}
-/* ============ TOP BAR ============ */
 #top-bar{background:var(--paper);border-bottom:1px solid var(--hairline);font-size:13px}
 #top-bar .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:7px 20px}
-/* menu-top: date + utility links flow on ONE row (no stacking gap) */
 .menu-top{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;min-width:0}
 .menu-top .widget{margin:0}
 .date-format{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap}
@@ -87,7 +100,6 @@ h3{font-size:1.4rem}
 .header-room .social{display:flex;gap:10px;list-style:none}
 .header-room .social a{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;color:var(--muted);font-size:14px;transition:all .2s ease}
 .header-room .social a:hover{background:var(--gold);color:var(--cosmos);transform:translateY(-2px)}
-/* ============ HEADER + NAV ============ */
 .hamburger-section{background:linear-gradient(135deg,var(--cosmos) 0%,var(--cosmos-soft) 100%);position:relative}
 .hamburger-section::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(245,185,66,.08),transparent 40%),radial-gradient(circle at 80% 50%,rgba(124,93,182,.10),transparent 40%);pointer-events:none;overflow:hidden}
 .hamburger-container{position:relative;z-index:1}
@@ -105,27 +117,35 @@ h3{font-size:1.4rem}
 #original-menuList>li>a:hover{color:var(--gold)}
 #original-menuList>li>a:after{content:'';position:absolute;left:16px;right:16px;bottom:12px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
 #original-menuList>li>a:hover:after{transform:scaleX(1)}
-
+#original-menuList li.sub-tab>a:after,
+#original-menuList li.sub-has>a:after{content:'\25BE';font-size:10px;margin-left:6px;background:none;display:inline;position:static;transform:none;color:rgba(255,255,255,.85)}
+#original-menuList li.sub-tab>ul,
 #original-menuList li>ul{position:absolute;top:100%;left:0;background:var(--paper);min-width:240px;max-height:70vh;overflow-y:auto;overscroll-behavior:contain;box-shadow:var(--shadow-lg);border-radius:0 0 var(--radius) var(--radius);padding:8px 0;margin:0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,visibility .25s ease,transform .25s ease;z-index:9999;border-top:3px solid var(--gold);list-style:none;pointer-events:none;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
-/* Right-align dropdown for the last 2 nav items (Huduma, Makala) so they don't overflow off-screen */
 #original-menuList > li:nth-last-child(-n+2) > ul{left:auto;right:0}
-
-#original-menuList li:hover>ul{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
-/* Visible keyboard-focus outline on menu links */
+#original-menuList li.sub-tab>ul::-webkit-scrollbar{width:6px}
+#original-menuList li.sub-tab>ul::-webkit-scrollbar-track{background:transparent}
+#original-menuList li.sub-tab>ul::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+#original-menuList li.sub-tab:hover>ul,
+#original-menuList li:hover>ul,
+#original-menuList li.sub-tab:focus-within>ul,
+#original-menuList li.sub-tab.is-open>ul{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
 #original-menuList a:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-2px;border-radius:4px}
-/* Wider hover bridge so cursor doesn't fall off between menu item and dropdown */
+#original-menuList li.sub-tab>ul:before{content:'';position:absolute;top:-12px;left:-10px;right:-10px;height:14px;background:transparent;pointer-events:auto}
+#original-menuList li.sub-tab>a{padding-bottom:18px}
 #original-menuList li>ul>li{position:relative;list-style:none}
 #original-menuList li>ul>li>a{display:block;padding:10px 18px;color:var(--ink);font-size:14px;font-weight:500;border-left:3px solid transparent;transition:all .2s;text-decoration:none;white-space:nowrap}
 #original-menuList li>ul>li>a:hover{background:var(--cream-warm);color:var(--purple);border-left-color:var(--gold);padding-left:22px}
-/* Right side controls */
+body.dark #original-menuList li>ul{background:#1a1845;border-top-color:var(--gold-bright)}
+body.dark #original-menuList li>ul>li>a{color:#fff}
+body.dark #original-menuList li>ul>li>a:hover{background:rgba(244,183,64,.10);color:var(--gold-bright)}
 .header-right{display:flex;align-items:center}
 .search-wrap{display:flex;align-items:center;gap:8px;padding:0 20px}
 .dark-toggle-flex{position:relative;width:44px;height:24px;background:rgba(0,0,0,.3);border-radius:12px;cursor:pointer;display:flex;align-items:center;border:1px solid rgba(245,185,66,.3)}
 .dark-toggle-flex:before{content:'\263C';font-size:12px;position:absolute;left:3px;width:18px;height:18px;background:var(--gold);color:var(--cosmos);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:left .25s ease;font-weight:700}
+.dark .dark-toggle-flex:before{content:'\263D';left:23px;background:var(--cream)}
 .search-button-flex{color:#fff;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:10px;transition:background .2s}
 .search-button-flex:hover{background:rgba(255,255,255,.1)}
 .search-button-flex:before{content:'\1F50D';font-size:18px}
-/* Search overlay */
 #overlay-id{position:fixed;inset:0;background:rgba(15,14,46,.85);backdrop-filter:blur(4px);opacity:0;visibility:hidden;z-index:999;transition:all .3s ease}
 .active-search #overlay-id{opacity:1;visibility:visible}
 #search-flex{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);width:92%;max-width:560px;background:var(--paper);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;z-index:1000;transition:all .3s ease;overflow:hidden}
@@ -139,7 +159,6 @@ h3{font-size:1.4rem}
 .search-flex-close:before{content:'\2715'}
 .search-flex-close:hover{color:var(--coral)}
 .search-section{padding:8px 0;max-height:60vh;overflow-y:auto}
-/* ============ HOMEPAGE WELCOME BANNER ============ */
 .welcome-banner{background:linear-gradient(135deg,var(--cosmos) 0%,var(--cosmos-soft) 50%,var(--purple) 100%);color:#fff;padding:60px 20px;margin:0 0 30px;position:relative;overflow:hidden;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
 .welcome-banner::before{content:'';position:absolute;inset:0;background-image:
 radial-gradient(2px 2px at 15% 20%,rgba(245,185,66,.6),transparent),
@@ -158,9 +177,7 @@ pointer-events:none}
 .welcome-cta:hover{transform:translateY(-2px);box-shadow:var(--shadow-glow);color:var(--cosmos)}
 .welcome-cta:after{content:'\2192';transition:transform .2s}
 .welcome-cta:hover:after{transform:translateX(4px)}
-/* ============ READING PROGRESS BAR ============ */
 .reading-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--coral));z-index:9999;transition:width .1s ease;box-shadow:0 0 8px rgba(245,185,66,.5)}
-/* ============ MAIN LAYOUT ============ */
 #center-container{padding:30px 0}
 .outer-container{display:flex;gap:30px;align-items:flex-start}
 #feed-view{flex:1 1 0;min-width:0;display:block;width:100%}
@@ -168,7 +185,6 @@ pointer-events:none}
 #main{display:block;width:100%}
 .item-post-wrap,.post-filter-wrap{width:100%;display:block;min-height:200px}
 .item-post{display:block;width:100%;margin:0}
-/* ============ POST CARDS (INDEX) ============ */
 .blog-posts.hfeed{background:transparent}
 .grid-posts{display:grid;grid-template-columns:1fr;gap:24px}
 @media(min-width:720px){.grid-posts{grid-template-columns:1fr 1fr}}
@@ -188,11 +204,9 @@ a.read-more{display:inline-flex;align-items:center;gap:6px;color:var(--coral);fo
 a.read-more:after{content:'\2192';transition:transform .2s}
 a.read-more:hover{color:var(--purple)}
 a.read-more:hover:after{transform:translateX(4px)}
-/* ============ SECTION TITLES ============ */
-.widget-title,.title-wrap,.blog-posts .widget-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--hairline)}
+.widget-title,.title-wrap,.related-runs .widget-title,.blog-posts .widget-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--hairline)}
 .widget-title h3,.title-wrap h3,.blog-posts .widget-title h3{font-family:var(--serif);font-size:1.5rem;color:var(--ink);position:relative;padding-left:18px}
 .widget-title h3:before,.title-wrap h3:before,.blog-posts .widget-title h3:before{content:'\2756';position:absolute;left:0;color:var(--gold);font-size:14px;top:50%;transform:translateY(-50%)}
-/* ============ SINGLE POST ============ */
 .item-post{background:var(--paper);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--hairline)}
 .post-inner-area{padding:30px 36px}
 @media(max-width:640px){.post-inner-area{padding:22px 18px}}
@@ -204,7 +218,6 @@ a.read-more:hover:after{transform:translateX(4px)}
 .item-post h1.entry-title{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;margin-bottom:18px;color:var(--ink)}
 .all-flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding:14px 0;margin-bottom:24px;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
 .post-inner-data.flex{display:flex;align-items:center;gap:12px}
-/* Top meta bar (no avatar &#8212; author info now lives at the end of the post) */
 .post-meta-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:14px 0 22px;padding:10px 14px;background:linear-gradient(135deg,var(--cream-warm) 0%,var(--paper) 100%);border-radius:var(--radius-sm);border:1px solid var(--hairline)}
 .post-meta-bar .post-inner-data.flex{gap:8px}
 .post-meta-bar .post-inner-username{flex:1;min-width:0}
@@ -224,10 +237,9 @@ a.read-more:hover:after{transform:translateX(4px)}
 .post-inner-comments.flex{display:flex;align-items:center;gap:12px}
 .comment-bubble{color:var(--muted);font-size:13px;display:inline-flex;align-items:center;gap:4px}
 .comment-bubble:before{content:'\1F4AC';font-size:14px}
-/* Post body */
 .post-body{font-size:17px;line-height:1.85;color:var(--ink-soft)}
 .post-body p{margin-bottom:1.2em}
-.post-body h2,.post-body h3{margin-top:1.6em;margin-bottom:.6em;color:var(--ink)}
+.post-body h2,.post-body h3,.post-body h4{margin-top:1.6em;margin-bottom:.6em;color:var(--ink)}
 .post-body h2{font-size:1.6rem;padding-bottom:8px;border-bottom:2px solid var(--gold-soft);display:inline-block}
 .post-body h3{font-size:1.35rem;color:var(--purple)}
 .post-body img{border-radius:var(--radius);margin:1.5em auto;box-shadow:var(--shadow-sm)}
@@ -240,35 +252,38 @@ a.read-more:hover:after{transform:translateX(4px)}
 .post-body ol{counter-reset:o;list-style:none}
 .post-body ol li{counter-increment:o;position:relative;padding-left:2em}
 .post-body ol li:before{content:counter(o);position:absolute;left:0;top:.2em;width:1.5em;height:1.5em;background:var(--gold);color:var(--cosmos);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85em}
+.post-body blockquote{position:relative;background:var(--cream-warm);border-left:4px solid var(--gold);padding:18px 22px 18px 50px;margin:1.5em 0;border-radius:0 var(--radius) var(--radius) 0;font-style:italic;color:var(--ink-soft)}
+.post-body blockquote:before{content:'\201C';position:absolute;top:8px;left:14px;font-family:var(--serif);font-size:48px;color:var(--gold);font-style:normal;line-height:1}
 .post-body table{width:100%;border-collapse:collapse;margin:1.5em 0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
 .post-body table th,.post-body table td{padding:12px 16px;border:1px solid var(--hairline);text-align:left}
 .post-body table th{background:var(--cosmos);color:#fff;font-family:var(--serif)}
 .post-body table tr:nth-child(even){background:var(--cream-warm)}
-/* Code box */
-/* Alerts */
-/* Labels container */
 .label-container{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0;padding:16px;background:var(--cream-warm);border-radius:var(--radius)}
 .label-container span:first-child{color:var(--ink);font-weight:600;font-size:13px}
 .label-container span:first-child:before{content:'\1F3F7  '}
 .label-container a{display:inline-block;background:var(--paper);color:var(--purple);padding:5px 12px;border-radius:50px;font-size:12px;font-weight:500;border:1px solid var(--hairline);transition:all .2s}
 .label-container a:hover{background:var(--purple);color:#fff;transform:translateY(-1px)}
-/* Share buttons */
-/* Author card */
 .about-author{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(135deg,var(--cream-warm) 0%,var(--paper) 100%);padding:24px;border-radius:var(--radius);margin:32px 0;border:1px solid var(--hairline)}
 .about-author .avatar-container{flex-shrink:0;width:80px;height:80px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);box-shadow:var(--shadow-sm);background:var(--cream-warm)}
 .about-author .avatar-container img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;margin:0}
 .about-author .author-name{font-size:1.2rem;margin-bottom:6px}
-.about-author .author-name a{color:var(--ink)}
 .about-author .author-description{color:var(--muted);font-size:14px;line-height:1.6}
 .about-author .author-eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep)}
 .about-author .author-name{font-family:var(--serif);color:var(--ink);margin:2px 0 6px}
 .about-author .author-more{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--purple);transition:color .2s ease}
 .about-author .author-more:hover{color:var(--coral)}
-/* ============ POST TABLE OF CONTENTS ============ */
 .post-toc{display:none}
+.post-toc.toc-ready{display:block;background:linear-gradient(135deg,var(--cream-warm) 0%,var(--paper) 100%);border:1px solid var(--hairline);border-left:4px solid var(--gold);border-radius:var(--radius);padding:18px 22px;margin:24px 0}
+.post-toc .toc-head{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.post-toc .toc-list{margin:0;padding:0 0 0 4px;list-style:none;counter-reset:toc}
+.post-toc .toc-item{counter-increment:toc;margin:5px 0;line-height:1.5}
+.post-toc .toc-item a{color:var(--ink-soft);font-size:14px;text-decoration:none;transition:color .2s ease}
+.post-toc .toc-item a:before{content:counter(toc) ". ";color:var(--gold-deep);font-weight:600}
+.post-toc .toc-item a:hover{color:var(--coral)}
+.post-toc .toc-sub{margin-left:18px}
+.post-toc .toc-sub a{font-size:13px;color:var(--muted)}
+.post-toc .toc-sub a:before{content:"\2014\00a0";color:var(--purple-soft)}
 .post-body :target{scroll-margin-top:90px}
-/* ============ END POST TABLE OF CONTENTS ============ */
-/* Navigation between posts */
 .navigation-runs{display:grid;grid-template-columns:1fr 1fr;gap:14px;list-style:none;margin:32px 0;padding:0;border:0}
 @media(max-width:640px){.navigation-runs{grid-template-columns:1fr}}
 .navigation-runs li{padding:0}
@@ -279,17 +294,12 @@ a.read-more:hover:after{transform:translateX(4px)}
 .navigation-runs .post-next{text-align:right}
 .navigation-runs .post-next span{justify-content:flex-end}
 .navigation-runs .post-next span:after{content:'\2192'}
-.navigation-runs li p{font-family:var(--serif);font-size:15px;color:var(--ink);line-height:1.4;margin:0}
-/* Related posts */
-/* ============ COMMENTS ============ */
 .comments-section{margin:32px 0;padding:24px;background:var(--cream-warm);border-radius:var(--radius);border:1px solid var(--hairline)}
 .comments-title h3{font-family:var(--serif);font-size:1.4rem;color:var(--ink);display:flex;align-items:center;gap:8px}
 .comments-title h3:before{content:'\1F4AC'}
-/* ============ SIDEBAR ============ */
 .sidebar .widget{background:var(--paper);padding:22px;border-radius:var(--radius);margin-bottom:22px;border:1px solid var(--hairline);box-shadow:var(--shadow-sm)}
 .sidebar .widget-title{margin-bottom:16px}
 .sidebar .widget-title h3{font-size:1.15rem}
-/* Social pills (sidebar) */
 .socialFilter{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none}
 .socialFilter li a{display:flex;align-items:center;justify-content:center;height:42px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;color:#fff;background:var(--purple);transition:all .2s}
 .socialFilter li a:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
@@ -300,11 +310,11 @@ a.read-more:hover:after{transform:translateX(4px)}
 .socialFilter .tiktok a{background:#000}
 .socialFilter .whatsapp a{background:#3fbb50}
 .socialFilter li a:before{font-family:'Font Awesome 6 Brands';margin-right:6px;font-size:15px}
-/* Newsletter (Subscribe widget) */
-/* Tags cloud */
-/* List labels */
-/* Search form (sidebar) */
-/* ============ FOOTER ============ */
+.BlogSearch .search-form{display:flex;border-radius:50px;overflow:hidden;background:var(--cream-warm);border:1px solid var(--hairline)}
+.BlogSearch .search-input{flex:1;height:42px;padding:0 18px;background:transparent;border:0;font-size:14px;color:var(--ink)}
+.BlogSearch .search-input:focus{outline:none}
+.BlogSearch .search-action{height:42px;padding:0 20px;background:var(--coral);color:#fff;border:0;cursor:pointer;font-weight:600;font-size:13px}
+.BlogSearch .search-action:hover{background:var(--purple)}
 #footer-wrapper{margin-top:50px}
 .footer-data{background:linear-gradient(180deg,var(--cosmos) 0%,var(--cosmos-deep) 100%);color:rgba(255,255,255,.85);position:relative;overflow:hidden}
 .footer-data::before{content:'';position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,rgba(245,185,66,.4),transparent),radial-gradient(1px 1px at 70% 60%,rgba(255,255,255,.3),transparent),radial-gradient(2px 2px at 90% 20%,rgba(184,163,224,.3),transparent);pointer-events:none}
@@ -319,14 +329,11 @@ a.read-more:hover:after{transform:translateX(4px)}
 .Footer-Function .LinkList ul li a,.Footer-Function .PageList ul li a{color:rgba(255,255,255,.85);font-size:14px}
 .Footer-Function .LinkList ul li a:before,.Footer-Function .PageList ul li a:before{content:'\27A4 ';color:var(--gold);margin-right:6px;font-size:11px}
 .Footer-Function .LinkList ul li a:hover,.Footer-Function .PageList ul li a:hover{color:var(--gold)}
-/* ============ FOOTER CLEANUP (4-column grid) ============ */
 .fl-footer{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;padding:50px 0 30px}
 .fl-footer > .Footer-Function{min-width:0}
 .Footer-Function .widget{margin:0 0 4px}
-/* Column 1 &#8212; Kuhusu Unajimu */
 .ft-about-text{line-height:1.7;color:rgba(255,255,255,.82);font-size:13.5px;margin:0 0 12px}
 .ft-tagline{color:var(--gold);font-size:13px;font-style:italic;margin:0;line-height:1.5;padding:10px 14px;border-left:3px solid var(--gold);background:rgba(244,183,64,.06);border-radius:0 8px 8px 0}
-/* Column 4 &#8212; Wasiliana */
 .ft-wasiliana{list-style:none;padding:0;margin:0 0 18px}
 .ft-wasiliana li{display:flex;align-items:center;gap:10px;padding:6px 0;color:rgba(255,255,255,.85);font-size:13.5px;line-height:1.5}
 .ft-wasiliana li i{flex-shrink:0;width:20px;text-align:center;font-size:14px}
@@ -336,19 +343,16 @@ a.read-more:hover:after{transform:translateX(4px)}
 .ft-wasiliana a{color:rgba(255,255,255,.85);text-decoration:none;transition:color .2s}
 .ft-wasiliana a:hover{color:var(--gold)}
 .ft-wasiliana li a:before{content:none}
-/* Social icons (footer Column 4) &#8212; single instance, replacing Footer-adv duplicates */
 .ft-social{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}
 .ft-social li{padding:0;margin:0}
 .ft-social li a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff !important;font-size:14px;transition:transform .2s,background .2s}
 .ft-social li a:before{content:none}
 .ft-social li a:hover{background:var(--gold);color:var(--cosmos) !important;transform:translateY(-2px)}
 .ft-social .fa-whatsapp{color:inherit}
-/* Bottom row &#8212; copyright + disclaimer */
 .ft-bottom{text-align:center;width:100%}
 .copyright-text{color:rgba(255,255,255,.85);font-size:13.5px;margin:0 0 8px;line-height:1.55}
 .copyright-text strong{color:var(--gold);font-weight:600}
 .ft-disclaimer{color:rgba(255,255,255,.55);font-size:11.5px;margin:0;line-height:1.5;font-style:italic;max-width:780px;margin-left:auto;margin-right:auto}
-/* Mobile: stack columns */
 @media(max-width:980px){
 .fl-footer{grid-template-columns:repeat(2,1fr);gap:28px;padding:36px 0 22px}
 }
@@ -356,13 +360,11 @@ a.read-more:hover:after{transform:translateX(4px)}
 .fl-footer{grid-template-columns:1fr;gap:24px;padding:30px 16px 18px}
 .Footer-Function .widget-title h3{font-size:1.05rem;margin-bottom:12px}
 .ft-about-text,.ft-wasiliana li,.Footer-Function .LinkList ul li a{font-size:14px}
-/* Larger tap targets on mobile */
 .Footer-Function .LinkList ul li a,.ft-wasiliana a{padding:8px 0;display:inline-block;min-height:36px}
 .ft-social li a{width:40px;height:40px;font-size:15px}
 .copyright-text{font-size:12.5px;padding:0 12px}
 .ft-disclaimer{font-size:11px;padding:0 12px}
 }
-/* ============ END FOOTER CLEANUP ============ */
 .Footer-adv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:30px 0;border-top:1px solid rgba(255,255,255,.1);margin-top:30px}
 .Footer-adv .footer-logo img{height:40px;width:auto}
 .bio-data h3{color:#fff;margin-bottom:6px;font-family:var(--serif);font-size:1.1rem}
@@ -373,7 +375,6 @@ a.read-more:hover:after{transform:translateX(4px)}
 #footer-checks-menu ul{display:flex;flex-wrap:wrap;gap:18px;list-style:none}
 #footer-checks-menu ul li a{color:rgba(255,255,255,.65);font-size:13px}
 #footer-checks-menu ul li a:hover{color:var(--gold)}
-/* ============ MOBILE MENU ============ */
 #inner-menu{position:fixed;top:0;left:-320px;width:300px;height:100vh;background:var(--paper);z-index:1100;overflow-y:auto;transition:left .3s ease;box-shadow:var(--shadow-lg)}
 .spring-open #inner-menu{left:0}
 .inner-container{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:var(--cosmos);color:#fff}
@@ -385,19 +386,14 @@ a.read-more:hover:after{transform:translateX(4px)}
 .mobile-menu ul li a{display:block;padding:11px 22px;color:var(--ink);font-size:15px;font-weight:500;border-bottom:1px solid var(--hairline)}
 .mobile-menu ul li a:hover{background:var(--cream-warm);color:var(--purple)}
 .social-mobile{padding:18px 22px;border-top:1px solid var(--hairline)}
-.social-mobile ul{display:flex;gap:10px;list-style:none}
-.social-mobile ul li a{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--cream-warm);color:var(--purple);border-radius:50%}
 .overlay{position:fixed;inset:0;background:rgba(15,14,46,.6);backdrop-filter:blur(2px);opacity:0;visibility:hidden;z-index:1099;transition:all .3s}
 .spring-open .overlay{opacity:1;visibility:visible}
-/* ============ BACK TO TOP ============ */
 .backTop{position:fixed;bottom:24px;right:24px;width:46px;height:46px;background:var(--cosmos);color:#fff;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:90;box-shadow:var(--shadow-md);transition:all .2s;font-size:20px;line-height:1}
 .backTop:hover{background:var(--gold);color:var(--cosmos);transform:translateY(-3px)}
 .backTop:after{content:'\2191';font-size:20px;font-weight:700}
-/* ============ WHATSAPP FLOATING ============ */
 .wa-float{position:fixed;bottom:24px;left:24px;width:54px;height:54px;background:#25d366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 20px rgba(37,211,102,.4);z-index:90;transition:all .2s;animation:wa-pulse 2.5s infinite}
 .wa-float:hover{transform:scale(1.1) rotate(8deg);color:#fff}
 @keyframes wa-pulse{0%,100%{box-shadow:0 6px 20px rgba(37,211,102,.4)}50%{box-shadow:0 6px 28px rgba(37,211,102,.7)}}
-/* ============ COOKIE BANNER ============ */
 #cookies-iki{position:fixed;bottom:20px;left:20px;right:20px;max-width:340px;background:var(--paper);padding:18px 20px;border-radius:var(--radius);box-shadow:var(--shadow-lg);z-index:200;border:1px solid var(--hairline);transform:translateY(120%);transition:transform .4s ease;display:none}
 #cookies-iki.cookies-show{transform:translateY(0);display:block}
 #cookies-iki .widget-content{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin-bottom:12px}
@@ -405,18 +401,13 @@ a.read-more:hover:after{transform:translateX(4px)}
 #cookies-iki .widget-content a{color:var(--purple);font-weight:500}
 .cookies-bt{display:inline-flex;align-items:center;gap:6px;background:var(--coral);color:#fff;border:0;padding:8px 18px;border-radius:50px;font-weight:600;font-size:13px;cursor:pointer;transition:all .2s}
 .cookies-bt:hover{background:var(--purple);transform:translateY(-1px)}
-/* ============ ERROR PAGE ============ */
-/* Skip to content (accessibility) */
 .skip-to-content{position:absolute;top:-100px;left:14px;background:var(--gold);color:var(--cosmos);padding:10px 18px;border-radius:50px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;z-index:10000;transition:top .25s ease;text-decoration:none;box-shadow:0 4px 14px rgba(244,183,64,.50)}
 .skip-to-content:focus{top:14px;outline:2px solid var(--cosmos);outline-offset:2px}
-/* Enhanced 404 page */
 @keyframes err-twinkle{0%{opacity:.4}100%{opacity:1}}
 @keyframes err-orbit-rotate{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes err-glow{from{filter:drop-shadow(0 0 12px rgba(244,183,64,.35))}to{filter:drop-shadow(0 0 28px rgba(244,183,64,.65))}}
-/* Search query message */
 .queryMessage{background:var(--paper);padding:14px 18px;border-radius:var(--radius);margin-bottom:22px;border:1px solid var(--hairline);font-family:var(--serif);font-size:1.1rem;color:var(--ink)}
 .queryMessage .query-info:before{content:'\1F50D  ';color:var(--gold)}
-/* ============ ARCHIVE EMPTY-STATE FALLBACK ============ */
 .archive-fallback{text-align:center;max-width:680px;margin:30px auto;padding:48px 26px;background:linear-gradient(135deg,var(--paper) 0%,#fff 100%);border:1px solid var(--hairline);border-radius:var(--radius-lg);box-shadow:0 12px 36px rgba(30,27,75,.08)}
 .archive-fallback .af-icon{font-size:3rem;line-height:1;margin-bottom:10px}
 .archive-fallback .af-title{font-family:var(--serif);font-size:clamp(1.4rem,3.5vw,1.9rem);color:var(--ink);margin:0 0 10px}
@@ -424,16 +415,14 @@ a.read-more:hover:after{transform:translateX(4px)}
 .archive-fallback .af-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .archive-fallback .af-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--hairline);color:var(--ink);padding:11px 18px;border-radius:50px;font-size:13.5px;font-weight:600;transition:all .22s ease;text-decoration:none}
 .archive-fallback .af-link:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 20px rgba(244,183,64,.25);color:var(--ink)}
-/* ============ END ARCHIVE EMPTY-STATE FALLBACK ============ */
-/* Pagination */
+.blog-pager{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:30px 0}
+.blog-pager a,.blog-pager span{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 12px;background:var(--paper);color:var(--ink);border:1px solid var(--hairline);border-radius:var(--radius-sm);font-size:14px;font-weight:500;transition:all .2s}
+.blog-pager a:hover,.blog-pager .page-active{background:var(--gold);color:var(--cosmos);border-color:var(--gold)}
 #blog-pager-ok{text-align:center;margin:24px 0}
 #blog-pager-ok .load-more{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;padding:12px 28px;border-radius:50px;font-weight:600;font-size:14px;transition:all .2s}
 #blog-pager-ok .load-more:hover{background:var(--purple);transform:translateY(-2px);box-shadow:var(--shadow-md)}
-/* Loading spinner */
 @keyframes spin{to{transform:rotate(1turn)}}
-/* Scroll-in animations */
 .fade-in-up{opacity:1;transform:translateY(0);transition:opacity .6s ease,transform .6s ease}
-/* ============ BIRTHDAY FINDER (Pata Nyota Yako) ============ */
 @keyframes bd-twinkle{0%{opacity:.5}100%{opacity:1}}
 .bd-btn{height:48px;padding:0 26px;background:linear-gradient(135deg,var(--gold) 0%,var(--coral) 100%);color:#fff;border:0;border-radius:50px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;box-shadow:0 8px 20px rgba(244,183,64,.30);transition:all .25s ease}
 .bd-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(244,183,64,.45)}
@@ -445,42 +434,42 @@ a.read-more:hover:after{transform:translateX(4px)}
 @media(max-width:560px){
 .bd-btn{width:100%;justify-content:center}
 }
-/* ============ CHATI YA MZALIWA (Birth Chart Calculator) ============ */
+body.dark .bc-section{background:linear-gradient(180deg,#16143a 0%,#0f0e2e 100%)}
 @keyframes bc-twinkle{0%{opacity:.5}100%{opacity:1}}
+.bc-card.in{animation:bc-card-pop .5s cubic-bezier(.34,1.56,.64,1) forwards}
+.bc-card:nth-child(1).in{animation-delay:.1s}
+.bc-card:nth-child(2).in{animation-delay:.25s}
+.bc-card:nth-child(3).in{animation-delay:.4s}
 @keyframes bc-card-pop{to{transform:scale(1) translateY(0);opacity:1}}
-@media(max-width:560px){
-}
-/* ============ MTAWALA WA CHATI (Chart Ruler) ============ */
 @keyframes ruler-twinkle{0%{opacity:.5}100%{opacity:1}}
+.ruler-result.show{opacity:1;transform:translateY(0)}
 @keyframes ruler-orbit{to{box-shadow:0 12px 36px rgba(0,0,0,.30),inset 0 0 24px rgba(255,255,255,.20),0 0 0 8px rgba(255,255,255,.04),0 0 0 16px rgba(255,255,255,.02)}}
-/* ============ AVATAR YA ROHO (Cosmic Avatar Generator) ============ */
 @keyframes avatar-twinkle{0%{opacity:.55}100%{opacity:1}}
+.avatar-result.show{opacity:1;transform:translateY(0)}
 @keyframes avatar-rotate{to{box-shadow:0 16px 48px rgba(0,0,0,.40),0 0 0 6px rgba(255,255,255,.05),0 0 0 14px rgba(244,183,64,.10),0 0 0 24px rgba(244,183,64,.05),0 0 0 32px rgba(255,255,255,.03)}}
 @keyframes avatar-glyph-in{from{opacity:0;transform:translate(var(--tx,-50%),var(--ty,-50%)) scale(0)}to{opacity:1;transform:translate(var(--tx,-50%),var(--ty,-50%)) scale(1)}}
 @keyframes avatar-counter-rotate{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
-/* ============ MAISHA YA ZAMANI (Past Lives) ============ */
 @keyframes past-twinkle{0%{opacity:.5}100%{opacity:1}}
-/* ============ MFANO WA ROHO (Deity / Archetype Matcher) ============ */
+.past-result.show{opacity:1;transform:translateY(0)}
 @keyframes deity-twinkle{0%{opacity:.5}100%{opacity:1}}
+.deity-result.show{opacity:1;transform:translateY(0)}
 @keyframes deity-mandala-rotate{to{transform:rotate(360deg)}}
-/* ============ UMRI WA ROHO (Soul Age Indicator) ============ */
+body.dark .soulage-section{background:linear-gradient(180deg,#0f0e2e 0%,#16143a 100%)}
 @keyframes soulage-twinkle{0%{opacity:.5}100%{opacity:1}}
-/* ============ NUMEROLOGIA YA JINA (Name Numerology) ============ */
+.soulage-result.show{opacity:1;max-height:1000px}
+body.dark .num-section{background:linear-gradient(180deg,#0f0e2e 0%,#16143a 100%)}
 @keyframes num-twinkle{0%{opacity:.5}100%{opacity:1}}
-/* ============ NAMBARI ZA MALAIKA (Angel Numbers) ============ */
+body.dark .angel-section{background:linear-gradient(180deg,#16143a 0%,#0f0e2e 100%)}
 @keyframes angel-twinkle{0%{opacity:.5}100%{opacity:1}}
-/* ============ DHARMA (Spiritual Purpose Path Finder) ============ */
 @keyframes dharma-twinkle{0%{opacity:.5}100%{opacity:1}}
+.dharma-result.show{opacity:1;transform:translateY(0)}
 @keyframes dharma-rotate{to{transform:rotate(360deg)}}
-/* ============ MWITO WA NAFSI (Soul Mission Generator) ============ */
 @keyframes mission-twinkle{0%{opacity:.55}100%{opacity:1}}
-/* ============ KARMA (Karmic Themes Calculator) ============ */
+.mission-result.show{opacity:1;transform:translateY(0)}
 @keyframes karma-twinkle{0%{opacity:.5}100%{opacity:1}}
-/* ============ ZODIAC GRID (HOMEPAGE) ============ */
+.karma-result.show{opacity:1;max-height:1000px}
 .zodiac-section{padding:40px 0 30px}
 .zodiac-section .container{padding:0 20px}
-@media(max-width:880px){}
-@media(max-width:560px){}
 .zodiac-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 12px 16px;background:var(--paper);border:1px solid var(--hairline);border-radius:var(--radius);text-decoration:none;color:var(--ink);transition:all .25s ease;position:relative;overflow:hidden}
 .zodiac-card.in{animation:zodiac-in .5s ease-out}
 @keyframes zodiac-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
@@ -488,30 +477,29 @@ a.read-more:hover:after{transform:translateX(4px)}
 .zodiac-card>*{position:relative;z-index:1}
 .zodiac-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);color:var(--ink);border-color:transparent}
 .zodiac-card:hover::before{opacity:.15}
+.zodiac-card.is-today{border-color:var(--gold);background:linear-gradient(135deg,var(--paper) 0%,var(--cream-warm) 100%);box-shadow:0 0 0 3px var(--gold-soft),var(--shadow-sm)}
+.zodiac-card.is-today::after{content:'NYOTA YA LEO';position:absolute;top:8px;right:-30px;background:var(--coral);color:#fff;font-size:9px;font-weight:700;padding:2px 30px;letter-spacing:.08em;transform:rotate(35deg);z-index:2}
 @keyframes zodiac-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-/* ============ MAWE YA BAHATI (Gemstones) ============ */
+body.dark .zodiac-card{background:var(--paper)}
+body.dark .gem-section{background:linear-gradient(180deg,var(--cream-warm) 0%,#0f0e2e 100%)}
 @keyframes gem-twinkle{0%{opacity:.5}100%{opacity:1}}
-@media(max-width:880px){}
-@media(max-width:560px){}
+.gem-card.in{animation:zodiac-in .5s ease-out}
+.gem-card.active{background:linear-gradient(135deg,var(--cosmos) 0%,var(--purple-deep) 100%);border-color:transparent;color:#fff;box-shadow:0 12px 28px rgba(91,58,153,.40)}
 @keyframes gem-shimmer{from{box-shadow:0 4px 12px rgba(0,0,0,.15)}to{box-shadow:0 4px 22px rgba(244,183,64,.6)}}
 @keyframes gem-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-/* ============ WATU MAARUFU (Celebrity Birthdays) ============ */
 .celeb-section{position:relative;padding:50px 0 44px;overflow:hidden;background:linear-gradient(180deg,var(--cream-warm) 0%,var(--cream) 100%)}
+body.dark .celeb-section{background:linear-gradient(180deg,var(--cream-warm) 0%,#0f0e2e 100%)}
 @keyframes celeb-twinkle{0%{opacity:.5}100%{opacity:1}}
 .celeb-section .container{position:relative;z-index:1}
-@media(max-width:880px){}
-@media(max-width:560px){}
-@media(max-width:560px){}
-/* ============ MWONGOZO WA MWEZI (Monthly Horoscope) ============ */
 .monthly-section{position:relative;padding:50px 0;overflow:hidden;background:linear-gradient(180deg,var(--cream-warm) 0%,var(--cream) 100%)}
+body.dark .monthly-section{background:linear-gradient(180deg,var(--cream-warm) 0%,#0f0e2e 100%)}
 @keyframes monthly-twinkle{0%{opacity:.5}100%{opacity:1}}
 .monthly-section .container{position:relative;z-index:1}
 @keyframes today-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
-/* Lucky info row */
-/* ============ RITUAL YA SIKU YA KUZALIWA (Birthday Wish Ritual) ============ */
+body.dark .bday-section{background:linear-gradient(180deg,#0f0e2e 0%,#16143a 100%)}
 @keyframes bday-twinkle{0%{opacity:.5}100%{opacity:1}}
-/* ============ MAHUSIANO KINYOTA (Compatibility Checker) ============ */
 .compat-section{position:relative;padding:50px 0;margin:30px 0;overflow:hidden;background:linear-gradient(180deg,var(--cream-warm) 0%,var(--cream) 100%)}
+body.dark .compat-section{background:linear-gradient(180deg,var(--cream-warm) 0%,#16143a 100%)}
 @keyframes compat-twinkle{0%{opacity:.55}100%{opacity:1}}
 .compat-section .container{position:relative;z-index:1}
 @keyframes compat-heart{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
@@ -520,160 +508,101 @@ a.read-more:hover:after{transform:translateX(4px)}
 .compat-btn:active{transform:translateY(0)}
 .compat-btn span{transition:transform .25s ease}
 .compat-btn:hover span{transform:translateX(4px)}
+.compat-btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
 @keyframes compat-pop{0%{transform:scale(0) rotate(-180deg)}60%{transform:scale(1.15) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes star-pop{0%{transform:scale(0) rotate(-90deg)}60%{transform:scale(1.4) rotate(15deg)}100%{transform:scale(1) rotate(0)}}
-@media(max-width:560px){
-}
-/* ============ MWENZI WA ROHO (Soulmate Deep-Read) ============ */
+body.dark .soul-section{background:linear-gradient(180deg,#16143a 0%,#0f0e2e 100%)}
 @keyframes soul-twinkle{0%{opacity:.5}100%{opacity:1}}
-/* ============ SYNASTRY HOUSES (Partner Planet House Overlay) ============ */
 @keyframes houses-twinkle{0%{opacity:.5}100%{opacity:1}}
-/* ============ WAKATI WA MAHUSIANO (Birthday Compat Timeline) ============ */
+body.dark .timeline-section{background:linear-gradient(180deg,#16143a 0%,#0f0e2e 100%)}
 @keyframes timeline-twinkle{0%{opacity:.5}100%{opacity:1}}
-@media(max-width:880px){}
-@media(max-width:520px){}
 @keyframes tl-best-pulse{from{box-shadow:0 0 0 2px var(--gold)}to{box-shadow:0 0 0 2px var(--gold),0 0 12px rgba(244,183,64,.4)}}
-/* ============ URAFIKI (Friendship Compatibility Multi-Person) ============ */
+body.dark .friend-section{background:linear-gradient(180deg,#16143a 0%,#0f0e2e 100%)}
 @keyframes friend-twinkle{0%{opacity:.5}100%{opacity:1}}
-/* ============ KALENDA YA MWEZI (Lunar Calendar) ============ */
 .moon-section{position:relative;padding:55px 0 50px;overflow:hidden;background:linear-gradient(180deg,var(--cosmos-deep) 0%,#1a1854 50%,var(--cosmos-deep) 100%);color:#fff;margin:30px 0}
 @keyframes moon-twinkle{0%{opacity:.45}100%{opacity:1}}
 .moon-section .container{position:relative;z-index:1}
 @keyframes moon-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes moon-pulse{from{transform:scale(1);opacity:.5}to{transform:scale(1.15);opacity:.9}}
 @keyframes moon-active{from{box-shadow:0 0 16px var(--gold-glow)}to{box-shadow:0 0 32px var(--gold-glow),0 0 0 6px rgba(244,183,64,.15)}}
-@media(max-width:640px){
-}
-/* ============ RITUAL YA MWEZI (Moon Ritual Planner) ============ */
 @keyframes ritual-twinkle{0%{opacity:.5}100%{opacity:1}}
-/* ============ KAZI YA KIVULI (Shadow Work) ============ */
+body.dark .shadow-section{background:linear-gradient(180deg,#0f0e2e 0%,#16143a 100%)}
 @keyframes shadow-twinkle{0%{opacity:.5}100%{opacity:1}}
-@media(max-width:880px){}
-@media(max-width:520px){}
-/* ============ MWEZI WAKO WA KIBINAFSI (Personal Lunar Return) ============ */
 @keyframes lr-twinkle{0%{opacity:.5}100%{opacity:1}}
-/* ============ RATIBA YA MWEZI (Moon-Aligned Task Scheduler) ============ */
+body.dark .sched-section{background:linear-gradient(180deg,#16143a 0%,#0f0e2e 100%)}
 @keyframes sched-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes sched-day-in{to{opacity:1;transform:translateX(0)}}
-/* ============ AWAMU ZA MWEZI (Moon Phase Notifier) ============ */
 .mp-section{position:relative;padding:55px 0 50px;overflow:hidden;background:linear-gradient(135deg,#0a0920 0%,#1a1648 50%,#0a0920 100%);color:#fff;margin:30px 0}
 @keyframes mp-twinkle{0%{opacity:.5}100%{opacity:1}}
 .mp-section .container{position:relative;z-index:1}
-@media(max-width:520px){}
-@media(max-width:560px){
-}
-/* ============ SAYARI SABA (Astrological Calendar) ============ */
 @keyframes astro-twinkle{0%{opacity:.50}100%{opacity:1}}
-@media(max-width:880px){}
-@media(max-width:560px){}
-@media(max-width:380px){}
-/* ============ MAUA YA BACH (Bach Flower Remedies) ============ */
+body.dark .bach-section{background:linear-gradient(180deg,#0f0e2e 0%,#16143a 100%)}
 @keyframes bach-twinkle{0%{opacity:.5}100%{opacity:1}}
-@media(max-width:880px){}
-@media(max-width:560px){}
 @keyframes bach-bloom{from{transform:scale(1) rotate(0)}to{transform:scale(1.12) rotate(8deg)}}
-/* ============ MIZANI YA CHAKRA (Chakra Balance) ============ */
+body.dark .chakra-section{background:linear-gradient(180deg,#0f0e2e 0%,#16143a 100%)}
 @keyframes chakra-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes chakra-glow{from{box-shadow:0 0 0 rgba(255,255,255,0)}to{box-shadow:0 0 24px var(--chakra-color,#fff)}}
-/* ============ BAO LA NDOTO (Manifestation Board) ============ */
 @keyframes manif-twinkle{0%{opacity:.45}100%{opacity:1}}
 @keyframes manif-star-in{0%{opacity:0;transform:scale(0) rotate(180deg)}60%{transform:scale(1.6) rotate(360deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes manif-twinkle-star{from{opacity:.7;transform:scale(.95)}to{opacity:1;transform:scale(1.15)}}
-@media(max-width:560px){
-}
-/* ============ KUPATWA (Eclipse Calendar) ============ */
 @keyframes ecl-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes ecl-item-in{to{opacity:1;transform:translateY(0)}}
 @keyframes ecl-pulse{from{box-shadow:0 0 16px var(--ecl-glow,rgba(244,183,64,.4))}to{box-shadow:0 0 32px var(--ecl-glow,rgba(244,183,64,.7))}}
-/* ============ MFUATILIAJI WA NDOTO (Manifestation Tracker) ============ */
+body.dark .track-section{background:linear-gradient(180deg,#16143a 0%,#0f0e2e 100%)}
 @keyframes track-twinkle{0%{opacity:.5}100%{opacity:1}}
-@media(max-width:520px){}
 @keyframes track-celebrate{0%{transform:scale(1)}30%{transform:scale(1.05) rotate(-2deg)}60%{transform:scale(1.05) rotate(2deg)}100%{transform:scale(1)}}
-/* ============ MWENDO WA SAYARI (Weekly Transits) ============ */
 @keyframes trans-twinkle{0%{opacity:.5}100%{opacity:1}}
-@media(max-width:680px){}
-/* ============ KADI YA TAROT (Daily Tarot Pull) ============ */
 @keyframes tarot-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes tarot-idle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 @keyframes tarot-card-pulse{from{transform:scale(1)}to{transform:scale(1.05)}}
-/* ============ MWONGOZO WA TAFAKARI (Moon Journal) ============ */
+body.dark .journal-section{background:linear-gradient(180deg,#0f0e2e 0%,#16143a 100%)}
 @keyframes journal-twinkle{0%{opacity:.5}100%{opacity:1}}
-@media(max-width:560px){
-}
-/* ============ ULIZA NYOTA (Ask the Stars) ============ */
 @keyframes ats-twinkle{0%{opacity:.55}100%{opacity:1}}
 @keyframes ats-msg-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes ats-typing{0%,80%,100%{opacity:.4;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
-/* ============ HISIA ZANGU (Mood Tracker) ============ */
+body.dark .mood-section{background:linear-gradient(180deg,#16143a 0%,#0f0e2e 100%)}
 @keyframes mood-twinkle{0%{opacity:.5}100%{opacity:1}}
-@media(max-width:700px){}
 @keyframes mood-bounce{0%{transform:scale(1)}50%{transform:scale(1.4) rotate(8deg)}100%{transform:scale(1.15)}}
-@media(max-width:560px){
-}
-/* ============ SHUKRANI TATU (Daily Gratitude) ============ */
+body.dark .grat-section{background:linear-gradient(180deg,#0f0e2e 0%,#16143a 100%)}
 @keyframes grat-twinkle{0%{opacity:.5}100%{opacity:1}}
-@media(max-width:560px){
-}
-/* ============ BAO LA CRYSTAL (Crystal Grid Designer) ============ */
 @keyframes cgrid-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes cgrid-rotate{to{transform:rotate(360deg)}}
 @keyframes cgrid-pulse{from{box-shadow:0 0 12px var(--cgrid-color,var(--gold-glow))}to{box-shadow:0 0 24px var(--cgrid-color,var(--gold-glow)),0 0 0 4px rgba(255,255,255,.05)}}
 @keyframes cgrid-selected{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.12)}}
 @keyframes cgrid-emoji-in{0%{transform:scale(0) rotate(-180deg)}60%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
-/* ============ CRYSTAL KWA CHAKRA (Chakra Crystal Recommendations) ============ */
+body.dark .cc-section{background:linear-gradient(180deg,#0f0e2e 0%,#16143a 100%)}
 @keyframes cc-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes cc-disc-pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
-/* ============ MWITO WA ROHO (Personalized Chant Generator) ============ */
 @keyframes chant-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes chant-bija-pulse{from{transform:scale(1);opacity:.85}to{transform:scale(1.06);opacity:1;text-shadow:0 0 32px var(--gold-glow),0 0 48px rgba(244,183,64,.4)}}
 @keyframes chant-wave-anim{from{opacity:.3;transform:scaleY(.5)}to{opacity:1;transform:scaleY(1)}}
-/* ============ MANTRA YA TAFAKARI (Meditation Timer) ============ */
 @keyframes med-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes med-breathe{0%{transform:scale(0.7);opacity:.6}33%{transform:scale(2.2);opacity:1}66%{transform:scale(2.2);opacity:1}100%{transform:scale(0.7);opacity:.6}}
-@media(max-width:560px){
-}
-/* ============ MAWE YA RUNE (Runic Divination) ============ */
 @keyframes rune-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes rune-pouch-idle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
 @keyframes rune-card-fly{0%{transform:translateY(-100px) rotate(-30deg) scale(.4);opacity:0}60%{transform:translateY(15px) rotate(8deg) scale(1.1);opacity:1}100%{transform:translateY(0) rotate(0) scale(1);opacity:1}}
 @keyframes rune-pulse{from{transform:scale(1);text-shadow:0 0 16px var(--gold-glow)}to{transform:scale(1.06);text-shadow:0 0 32px var(--gold-glow),0 0 56px rgba(244,183,64,.5)}}
-@media(max-width:760px){}
-/* ============ YOGA YA LEO (Yoga Pose of the Day) ============ */
+body.dark .yoga-section{background:linear-gradient(180deg,#16143a 0%,#0f0e2e 100%)}
 @keyframes yoga-twinkle{0%{opacity:.5}100%{opacity:1}}
-/* ============ KUNDALINI (Spiritual Awakening Tracker) ============ */
 @keyframes kund-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes kund-step-in{to{opacity:1;transform:translateX(0)}}
 @keyframes kund-num-pulse{from{box-shadow:0 0 16px var(--gold-glow)}to{box-shadow:0 0 28px var(--gold-glow),0 0 0 4px rgba(244,183,64,.18)}}
-/* ============ MWANGA WA CHAKRA (Chakra Meditation Visualizer) ============ */
 @keyframes cm-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes cm-pulse{0%,100%{transform:scale(1.0);box-shadow:0 0 16px var(--cm-color,#fff)}50%{transform:scale(1.25);box-shadow:0 0 40px var(--cm-color,#fff),0 0 0 12px rgba(255,255,255,.06)}}
 @keyframes cm-bija{from{transform:scale(1);opacity:.85}to{transform:scale(1.08);opacity:1}}
-/* ============ TAFSIRI YA NDOTO (Dream Interpretation) ============ */
+body.dark .dream-section{background:linear-gradient(180deg,#0f0e2e 0%,#16143a 100%)}
 @keyframes dream-twinkle{0%{opacity:.55}100%{opacity:1}}
-@media(max-width:880px){}
-@media(max-width:560px){}
 @keyframes dream-active{from{filter:drop-shadow(0 2px 8px rgba(244,183,64,.5))}to{filter:drop-shadow(0 4px 14px rgba(244,183,64,.85))}}
-/* ============ DAFTARI LA ISHARA (Synchronicities Log) ============ */
+body.dark .sync-section{background:linear-gradient(180deg,#0f0e2e 0%,#16143a 100%)}
 @keyframes sync-twinkle{0%{opacity:.5}100%{opacity:1}}
-@media(max-width:560px){
-}
-/* ============ HIFADHI YA HOROSCOPE (Horoscope Archive) ============ */
 .archive-section{position:relative;padding:50px 0 44px;overflow:hidden;background:linear-gradient(180deg,var(--cream-warm) 0%,var(--cream) 100%)}
+body.dark .archive-section{background:linear-gradient(180deg,#16143a 0%,#0f0e2e 100%)}
 @keyframes archive-twinkle{0%{opacity:.5}100%{opacity:1}}
 .archive-section .container{position:relative;z-index:1}
-@media(max-width:520px){}
-/* ============ UKUTA WA MAOMBI (Prayer Wall) ============ */
 @keyframes prayer-twinkle{0%{opacity:.5}100%{opacity:1}}
-@media(max-width:680px){}
 @keyframes prayer-glow{from{box-shadow:0 0 10px rgba(244,183,64,.40)}to{box-shadow:0 0 24px rgba(244,183,64,.80)}}
 @keyframes prayer-flicker{from{transform:rotate(-3deg) scale(1)}to{transform:rotate(3deg) scale(1.1)}}
-@media(max-width:560px){
-}
-/* ============ SAFARI YA NAFSI (Lifetime Snapshot) ============ */
 @keyframes snap-twinkle{0%{opacity:.5}100%{opacity:1}}
-@media(max-width:760px){}
-@media(max-width:480px){}
-/* ============ TAMKO LA LEO (Daily Affirmations) ============ */
 .aff-section{position:relative;padding:55px 0 50px;overflow:hidden;background:linear-gradient(135deg,#1a1648 0%,var(--purple-deep) 50%,#1a1648 100%);color:#fff;margin:30px 0}
 @keyframes aff-twinkle{0%{opacity:.55}100%{opacity:1}}
 .aff-section .container{position:relative;z-index:1}
@@ -683,19 +612,21 @@ a.read-more:hover:after{transform:translateX(4px)}
 .aff-tab:hover span{transform:rotate(15deg) scale(1.15)}
 .aff-tab.active{background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));border-color:var(--gold-bright);color:var(--cosmos);box-shadow:0 0 24px var(--gold-glow);transform:scale(1.1)}
 .aff-tab.active span{transform:rotate(360deg)}
+.aff-tab.is-today:after{content:'';position:absolute;bottom:-2px;width:6px;height:6px;background:var(--coral);border-radius:50%;animation:today-pulse 2s ease-in-out infinite}
 .aff-tab{position:relative}
-@media(max-width:560px){}
 @media(max-width:560px){
 .aff-tab{width:40px;height:40px;font-size:18px}
 }
-/* ============ NYOTA YA LEO (Daily Horoscope Widget) ============ */
-/* Apply card styling to any sidebar widget that contains .daily-horoscope-inner.
-:has() works in modern browsers; .has-daily-horoscope is a JS fallback. */
-.sidebar .widget:has(.daily-horoscope-inner){background:linear-gradient(135deg,var(--cosmos) 0%,var(--purple-deep) 100%);color:#fff;border:0;overflow:hidden;position:relative;padding:0}
-.sidebar .widget:has(.daily-horoscope-inner)::before{content:'';position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,rgba(244,183,64,.55),transparent),radial-gradient(1px 1px at 70% 60%,rgba(255,255,255,.4),transparent),radial-gradient(2px 2px at 85% 25%,rgba(244,183,64,.45),transparent),radial-gradient(1px 1px at 35% 80%,rgba(255,255,255,.3),transparent);pointer-events:none}
-.sidebar .widget:has(.daily-horoscope-inner) .widget-title{padding:18px 20px 0;margin:0;border:0}
-.sidebar .widget:has(.daily-horoscope-inner) .widget-title h3{color:#fff;font-size:1.05rem;padding-left:0;display:flex;align-items:center;gap:6px}
-.sidebar .widget:has(.daily-horoscope-inner) .widget-title h3:before{content:'\2728';color:var(--gold-bright);position:static;transform:none;font-size:14px}
+.sidebar .widget:has(.daily-horoscope-inner),
+.sidebar .widget.has-daily-horoscope{background:linear-gradient(135deg,var(--cosmos) 0%,var(--purple-deep) 100%);color:#fff;border:0;overflow:hidden;position:relative;padding:0}
+.sidebar .widget:has(.daily-horoscope-inner)::before,
+.sidebar .widget.has-daily-horoscope::before{content:'';position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,rgba(244,183,64,.55),transparent),radial-gradient(1px 1px at 70% 60%,rgba(255,255,255,.4),transparent),radial-gradient(2px 2px at 85% 25%,rgba(244,183,64,.45),transparent),radial-gradient(1px 1px at 35% 80%,rgba(255,255,255,.3),transparent);pointer-events:none}
+.sidebar .widget:has(.daily-horoscope-inner) .widget-title,
+.sidebar .widget.has-daily-horoscope .widget-title{padding:18px 20px 0;margin:0;border:0}
+.sidebar .widget:has(.daily-horoscope-inner) .widget-title h3,
+.sidebar .widget.has-daily-horoscope .widget-title h3{color:#fff;font-size:1.05rem;padding-left:0;display:flex;align-items:center;gap:6px}
+.sidebar .widget:has(.daily-horoscope-inner) .widget-title h3:before,
+.sidebar .widget.has-daily-horoscope .widget-title h3:before{content:'\2728';color:var(--gold-bright);position:static;transform:none;font-size:14px}
 .daily-horoscope-inner{padding:14px 20px 22px;position:relative;z-index:1}
 .dh-date{font-size:11px;color:var(--gold-bright);letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
 .dh-sign{display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -710,85 +641,52 @@ a.read-more:hover:after{transform:translateX(4px)}
 .dh-cta:hover{background:#fff;color:var(--cosmos);transform:translateY(-1px)}
 .dh-cta:after{content:'\2192';transition:transform .2s}
 .dh-cta:hover:after{transform:translateX(3px)}
-/* ============ KARMA YA MAHUSIANO (Karmic Relationship Indicator) ============ */
 @keyframes kr-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes kr-pulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.10)}}
 @keyframes kr-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-/* ============ KABILA LA ROHO (Birthday Matchmaker) ============ */
 @keyframes bm-twinkle{0%{opacity:.55}100%{opacity:1}}
 @keyframes bm-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-/* ============ DAFTARI LA TAFAKARI (Meditation Tracker) ============ */
 @keyframes mt-twinkle{0%{opacity:.5}100%{opacity:1}}
 @keyframes mt-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:680px){
-}
-/* ============ SAUTI YA MALAIKA (Angel Number Decoder) ============ */
 @keyframes an-twinkle{0%{opacity:.55}100%{opacity:1}}
 @keyframes an-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes an-glow{0%,100%{filter:drop-shadow(0 0 12px rgba(244,183,64,.40))}50%{filter:drop-shadow(0 0 28px rgba(244,183,64,.65))}}
-@media(max-width:560px){
-}
-/* ============ TAROT YA SIKU (Daily Tarot Card) ============ */
 @keyframes td-twinkle{0%{opacity:.55}100%{opacity:1}}
 @keyframes td-float{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-8px) rotateY(0)}}
 @keyframes td-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes td-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:560px){
-}
-/* ============ MAUA YA ROHO (Soul Flower / Birth Flower) ============ */
 @keyframes sf-twinkle{0%{opacity:.55}100%{opacity:1}}
 @keyframes sf-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sf-fall{0%{top:-30px;transform:rotate(0)}100%{top:110%;transform:rotate(360deg)}}
 @keyframes sf-bloom{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.06) rotate(2deg)}}
-/* ============ MNYAMA WA ROHO (Spirit Animal Quiz) ============ */
 @keyframes spr-twinkle{0%{opacity:.55}100%{opacity:1}}
 @keyframes spr-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes spr-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes spr-totem-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-/* ============ NUMEROLOJIA YA MAISHA (Full Numerology) ============ */
 @keyframes nm-twinkle{0%{opacity:.55}100%{opacity:1}}
 @keyframes nm-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:680px){
-}
-/* ============ PENDULUM YA ROHO (Pendulum Oracle) ============ */
 @keyframes pd-twinkle{0%{opacity:.55}100%{opacity:1}}
+.pd-btn:disabled{opacity:.6;cursor:default;transform:none}
 @keyframes pd-swing{0%{transform:translateX(-50%) rotate(-50deg)}50%{transform:translateX(-50%) rotate(50deg)}100%{transform:translateX(-50%) rotate(-50deg)}}
 @keyframes pd-settle{0%{transform:translateX(-50%) rotate(-50deg)}25%{transform:translateX(-50%) rotate(40deg)}45%{transform:translateX(-50%) rotate(-25deg)}65%{transform:translateX(-50%) rotate(15deg)}80%{transform:translateX(-50%) rotate(-8deg)}100%{transform:translateX(-50%) rotate(var(--pd-final,0deg))}}
 @keyframes pd-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:560px){
-}
-/* ============ DOSHAS ZA AYURVEDA (Body Type Quiz) ============ */
 @keyframes dosha-twinkle{0%{opacity:.55}100%{opacity:1}}
 @keyframes dosha-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes dosha-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:560px){
-}
-/* ============ MNG'AO WA AURA (Aura Color Reader) ============ */
 @keyframes aura-twinkle{0%{opacity:.55}100%{opacity:1}}
 @keyframes aura-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes aura-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes aura-pulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.06);filter:brightness(1.18)}}
 @keyframes aura-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-/* ============ FRIKUENSI ZA UPONYAJI (Sound Healing) ============ */
 @keyframes sh-twinkle{0%{opacity:.55}100%{opacity:1}}
 @keyframes sh-tile-pulse{0%,100%{box-shadow:0 0 18px rgba(244,183,64,.30)}50%{box-shadow:0 0 36px rgba(244,183,64,.55)}}
 @keyframes sh-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sh-bar-bounce{0%,100%{height:6px}50%{height:28px}}
-@media(max-width:560px){
-}
-/* ============ NAKSHATRA (Vedic Lunar Mansion) ============ */
 @keyframes nak-twinkle{0%{opacity:.55}100%{opacity:1}}
-@media(max-width:680px){
-}
-/* ============ CHINESE ZODIAC ============ */
 @keyframes cz-twinkle{0%{opacity:.55}100%{opacity:1}}
 @keyframes cz-bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
-@media(max-width:680px){
-}
-/* ============ I CHING ORACLE ============ */
 @keyframes ic-twinkle{0%{opacity:.55}100%{opacity:1}}
 @keyframes ic-flip{0%{transform:rotateY(0)}50%{transform:rotateY(720deg) translateY(-30px)}100%{transform:rotateY(1080deg) translateY(0)}}
-/* ============ NYOTA YAKO LEO &#8212; Personalized Daily Horoscope ============ */
 .nyl-section{margin:0 0 18px}
 .nyl-card{position:relative;max-width:1140px;margin:0 auto;background:linear-gradient(135deg,#1a1648 0%,#2a1f5e 45%,#1e1b4b 100%);border-radius:24px;padding:28px 30px 26px;overflow:hidden;color:#fff;box-shadow:0 20px 50px rgba(30,27,75,.40),0 0 0 1px rgba(244,183,64,.20)}
 .nyl-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 14% 22%,rgba(244,183,64,.45),transparent),radial-gradient(1.5px 1.5px at 78% 30%,rgba(255,255,255,.50),transparent),radial-gradient(2px 2px at 88% 78%,rgba(244,183,64,.40),transparent),radial-gradient(1.5px 1.5px at 22% 76%,rgba(160,143,212,.40),transparent),radial-gradient(1px 1px at 50% 50%,rgba(244,183,64,.30),transparent);pointer-events:none;animation:nyl-twinkle 8s ease-in-out infinite alternate}
@@ -796,7 +694,6 @@ a.read-more:hover:after{transform:translateX(4px)}
 .nyl-eyebrow{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--serif);font-style:italic;font-size:13px;color:var(--gold-bright);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;font-weight:700}
 .nyl-eyebrow-icon{font-size:14px;animation:nyl-twinkle 2s ease-in-out infinite alternate}
 .nyl-date{position:relative;z-index:1;text-align:center;font-size:13.5px;color:rgba(255,255,255,.70);letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px;font-family:var(--serif);font-style:italic}
-/* Personal state */
 .nyl-personal{position:relative;z-index:1;display:block}
 .nyl-personal.hidden{display:none}
 .nyl-hero{display:flex;align-items:center;gap:22px;margin-bottom:22px}
@@ -819,6 +716,9 @@ a.read-more:hover:after{transform:translateX(4px)}
 .nyl-affirm:after{content:'\201D';color:var(--gold-bright);font-weight:700;margin-left:2px}
 .nyl-lucky{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:20px}
 .nyl-lucky:empty{display:none}
+.nyl-lucky-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(255,255,255,.06);border:1.5px solid rgba(244,183,64,.22);border-radius:50px;font-size:12.5px;color:#fff;font-weight:600}
+.nyl-lucky-pill-lab{color:var(--gold-bright);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.nyl-lucky-dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:1.5px solid rgba(255,255,255,.40);box-shadow:inset 0 1px 2px rgba(0,0,0,.20)}
 .nyl-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
 .nyl-cta-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold) 0%,var(--coral) 100%);color:var(--cosmos);padding:12px 26px;border-radius:50px;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 18px rgba(244,183,64,.40);transition:all .25s ease}
 .nyl-cta-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(244,183,64,.55);color:var(--cosmos)}
@@ -826,7 +726,6 @@ a.read-more:hover:after{transform:translateX(4px)}
 .nyl-cta-primary:hover span{transform:translateX(4px)}
 .nyl-cta-secondary{display:inline-flex;align-items:center;gap:6px;background:transparent;color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.30);padding:10px 22px;border-radius:50px;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:all .25s ease}
 .nyl-cta-secondary:hover{border-color:var(--gold-bright);color:#fff;background:rgba(244,183,64,.10)}
-/* Prompt state &#8212; shown when no sign saved */
 .nyl-prompt{position:relative;z-index:1;display:none;text-align:center;padding:18px 0 4px}
 .nyl-prompt.show{display:block}
 .nyl-prompt-text{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:rgba(255,255,255,.92);margin:0 auto 18px;max-width:520px;line-height:1.5}
@@ -844,7 +743,6 @@ a.read-more:hover:after{transform:translateX(4px)}
 .nyl-actions{flex-direction:column;align-items:stretch}
 .nyl-cta-primary,.nyl-cta-secondary{justify-content:center}
 }
-/* ============ TOOL OF THE DAY ============ */
 .tod-section{margin:0 0 18px}
 .tod-card{position:relative;max-width:1140px;margin:0 auto;background:linear-gradient(135deg,var(--cosmos) 0%,var(--purple-deep) 45%,var(--cosmos-soft) 100%);border-radius:20px;padding:22px 26px;overflow:hidden;color:#fff;box-shadow:0 14px 36px rgba(30,27,75,.25),0 0 0 1px rgba(244,183,64,.20);animation:tod-glow 5s ease-in-out infinite alternate}
 @keyframes tod-glow{from{box-shadow:0 14px 36px rgba(30,27,75,.25),0 0 0 1px rgba(244,183,64,.20)}to{box-shadow:0 16px 44px rgba(91,58,153,.45),0 0 0 1px rgba(244,183,64,.40)}}
@@ -868,7 +766,6 @@ a.read-more:hover:after{transform:translateX(4px)}
 .tod-sub{font-size:13px}
 .tod-btn{width:auto}
 }
-/* ============ SMART WHATSAPP CTA ============ */
 .wa-cta{position:fixed;bottom:24px;right:24px;max-width:360px;background:linear-gradient(135deg,#0a7d44 0%,#25d366 50%,#1ea84f 100%);color:#fff;border-radius:18px;padding:16px 16px 16px 18px;box-shadow:0 24px 60px rgba(37,211,102,.40),0 0 0 1px rgba(255,255,255,.18);display:none;align-items:center;gap:14px;z-index:1490;opacity:0;transform:translateY(30px) scale(.94);transition:transform .5s cubic-bezier(.4,1.6,.6,1),opacity .35s ease;font-family:var(--sans)}
 .wa-cta.show{display:flex;opacity:1;transform:translateY(0) scale(1)}
 .wa-cta:before{content:'';position:absolute;inset:-2px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.30),transparent 50%,rgba(255,255,255,.15));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px;pointer-events:none}
@@ -888,20 +785,17 @@ a.read-more:hover:after{transform:translateX(4px)}
 .wa-cta-sub{font-size:11.5px}
 .wa-cta-btn{padding:7px 12px;font-size:11px}
 }
-/* ============ KEYBOARD FOCUS POLISH ============ */
+.hp-tab:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:50px}
 .hp-search:focus-visible{outline:none}
 .hp-search-wrap:focus-within{outline:2px solid var(--gold-bright);outline-offset:2px}
+.ms-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .tod-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* ============ LAZY-RENDER PERF: skip painting hidden tab widgets ============ */
-/* ============ LAZY-RENDER PERF: skip painting off-screen widget sections ============
-The homepage stacks ~70 widget sections. content-visibility:auto lets the browser
-skip layout/paint until each section scrolls near the viewport. Massive paint-time
-win on first load and on scroll, with no behavioral change. */
+[data-tab-cat][style*='display: none'],
+[data-tab-cat][style*='display:none']{content-visibility:auto;contain-intrinsic-size:1px 800px}
 section[class*="-section"]:not(.welcome-banner):not(.hp-tabs):not(.tod-section):not(.nyl-section){
 content-visibility:auto;
 contain-intrinsic-size:1px 600px;
 }
-/* ============ QUIZ RESULT SHARE &#8212; Universal "Shiriki Matokeo" ============ */
 .shr-overlay{position:fixed;inset:0;background:rgba(15,14,46,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:10001;display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .3s ease}
 .shr-overlay.show{display:flex;opacity:1}
 .shr-modal{background:linear-gradient(180deg,var(--paper) 0%,var(--cream-warm) 100%);border-radius:22px;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(244,183,64,.30);transform:scale(.92) translateY(20px);transition:transform .35s cubic-bezier(.4,1.6,.6,1);padding:22px 22px 26px;text-align:center}
@@ -930,6 +824,12 @@ contain-intrinsic-size:1px 600px;
 .shr-copy:hover{box-shadow:0 6px 18px rgba(244,183,64,.45) !important;color:var(--cosmos) !important}
 .shr-toast{position:absolute;left:50%;bottom:20px;transform:translate(-50%,40px);background:var(--cosmos);color:#fff;padding:10px 22px;border-radius:50px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:0;visibility:hidden;transition:all .35s cubic-bezier(.4,1.6,.6,1);pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.30)}
 .shr-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+body.dark .shr-modal{background:linear-gradient(180deg,#1a1745 0%,#0f0e2e 100%)}
+body.dark .shr-title{color:#fff}
+body.dark .shr-sub{color:rgba(255,255,255,.75)}
+body.dark .shr-preview{background:rgba(244,183,64,.10);color:rgba(255,255,255,.92)}
+body.dark .shr-btn{background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.10)}
+body.dark .shr-btn:hover{background:rgba(244,183,64,.12);color:#fff}
 @media(max-width:560px){
 .shr-modal{padding:18px 16px 22px}
 .shr-title{font-size:1.3rem}
@@ -938,7 +838,6 @@ contain-intrinsic-size:1px 600px;
 .shr-btn{padding:10px 4px;font-size:10.5px}
 .shr-btn-icon{font-size:20px}
 }
-/* ============ PWA INSTALL BANNER ============ */
 .pwa-banner{position:fixed;bottom:20px;left:50%;transform:translate(-50%,140%);max-width:480px;width:calc(100% - 36px);background:linear-gradient(135deg,var(--paper) 0%,var(--cream-warm) 100%);border:1.5px solid rgba(244,183,64,.35);border-radius:18px;padding:14px 14px 14px 18px;box-shadow:0 20px 50px rgba(30,27,75,.30),0 0 0 1px rgba(244,183,64,.20);display:flex;align-items:center;gap:14px;z-index:1500;opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.4,1.6,.6,1),opacity .35s ease,visibility .35s ease;font-family:var(--sans)}
 .pwa-banner.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 .pwa-banner-icon{font-size:30px;line-height:1;flex-shrink:0;filter:drop-shadow(0 4px 8px rgba(244,183,64,.30));animation:pwa-float 3.2s ease-in-out infinite}
@@ -950,6 +849,10 @@ contain-intrinsic-size:1px 600px;
 .pwa-banner-install:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(244,183,64,.50)}
 .pwa-banner-close{flex-shrink:0;width:28px;height:28px;background:transparent;border:0;color:var(--muted);font-size:14px;cursor:pointer;border-radius:50%;transition:all .2s ease;display:flex;align-items:center;justify-content:center}
 .pwa-banner-close:hover{background:rgba(0,0,0,.06);color:var(--ink)}
+body.dark .pwa-banner{background:linear-gradient(135deg,#1a1745 0%,#0f0e2e 100%);border-color:rgba(244,183,64,.30)}
+body.dark .pwa-banner-title{color:#fff}
+body.dark .pwa-banner-sub{color:rgba(255,255,255,.65)}
+body.dark .pwa-banner-close:hover{background:rgba(255,255,255,.08);color:#fff}
 @media(max-width:560px){
 .pwa-banner{bottom:14px;padding:12px;gap:10px;border-radius:14px;width:calc(100% - 24px)}
 .pwa-banner-icon{font-size:24px}
@@ -957,14 +860,10 @@ contain-intrinsic-size:1px 600px;
 .pwa-banner-sub{font-size:11.5px}
 .pwa-banner-install{padding:8px 12px;font-size:11.5px}
 }
-/* Hide the WhatsApp/backTop floats when banner is showing to avoid overlap */
 .pwa-banner.show ~ .wa-float,.pwa-banner.show ~ .backTop{transform:translateY(-78px)}
-/* When the cookie bar is open, lift the PWA banner above it on narrow
-screens where the two bottom bars would otherwise overlap. */
 @media(max-width:760px){
 body.uj-cookie-open .pwa-banner.show{bottom:168px}
 }
-/* ============ BIRTH DATA MEMORY (enter once, auto-fills every widget) ============ */
 .bdm-badge{display:inline-flex !important;align-items:center;gap:6px;background:linear-gradient(135deg,var(--purple),var(--gold));color:#fff;border:0;padding:6px 12px 6px 8px;border-radius:50px;font-family:var(--sans);font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.03em;box-shadow:0 4px 12px rgba(91,58,153,.35);transition:all .25s ease;margin-right:6px;white-space:nowrap}
 .bdm-badge:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(91,58,153,.50)}
 .bdm-badge-icon{font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
@@ -995,8 +894,13 @@ body.uj-cookie-open .pwa-banner.show{bottom:168px}
 .bdm-save:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(244,183,64,.60)}
 .bdm-skip{background:transparent;border:1.5px solid var(--hairline);color:var(--muted);padding:11px 22px;border-radius:50px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:all .2s;font-family:var(--sans)}
 .bdm-skip:hover{color:var(--ink);border-color:var(--ink-soft)}
-/* Subtle auto-fill highlight pulse &#8212; flashes when a widget's fields are auto-populated */
 @keyframes bdm-autofill-pulse{0%{box-shadow:0 0 0 0 rgba(91,58,153,.45)}100%{box-shadow:0 0 0 6px rgba(91,58,153,0)}}
+body.dark .bdm-modal{background:linear-gradient(180deg,#1a1745 0%,#0f0e2e 100%)}
+body.dark .bdm-title{color:#fff}
+body.dark .bdm-sub,body.dark .bdm-field label,body.dark .bdm-note{color:rgba(255,255,255,.70)}
+body.dark .bdm-field input,body.dark .bdm-field select{background:rgba(255,255,255,.06);border-color:rgba(244,183,64,.25);color:#fff}
+body.dark .bdm-field select option{background:#1a1745;color:#fff}
+body.dark .bdm-close{background:rgba(255,255,255,.10);color:#fff}
 @media(max-width:560px){
 .bdm-row{grid-template-columns:1fr}
 .bdm-row-time{grid-template-columns:1fr 1fr}
@@ -1007,7 +911,6 @@ body.uj-cookie-open .pwa-banner.show{bottom:168px}
 .bdm-actions{flex-direction:column;align-items:stretch}
 .bdm-save,.bdm-skip{width:100%;justify-content:center}
 }
-/* ============ PERSONAL ZODIAC PICKER ============ */
 .my-sign-badge{display:inline-flex !important;align-items:center;gap:6px;background:linear-gradient(135deg,var(--gold) 0%,var(--coral) 100%);color:var(--cosmos);border:0;padding:6px 12px 6px 8px;border-radius:50px;font-family:var(--sans);font-size:12.5px;font-weight:700;cursor:pointer;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 12px rgba(244,183,64,.35);transition:all .25s ease;margin-right:6px}
 .my-sign-badge:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(244,183,64,.50)}
 .ms-badge-sym{font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:rgba(255,255,255,.30);border-radius:50%}
@@ -1024,16 +927,34 @@ body.uj-cookie-open .pwa-banner.show{bottom:168px}
 .ms-title{font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.3rem);color:var(--ink);margin:0 0 10px;font-weight:600;line-height:1.2}
 .ms-sub{color:var(--ink-soft);font-size:15px;line-height:1.55;max-width:520px;margin:0 auto;padding:0 10px}
 .ms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:8px 30px 22px;position:relative;z-index:1}
+.ms-card{background:rgba(255,255,255,.85);border:1.5px solid rgba(244,183,64,.20);border-radius:14px;padding:16px 8px;cursor:pointer;transition:all .25s cubic-bezier(.4,1.6,.6,1);text-align:center;font-family:var(--sans);display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;overflow:hidden}
+.ms-card:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold) 0%,var(--coral) 100%);opacity:0;transition:opacity .25s ease;border-radius:14px}
+.ms-card>*{position:relative;z-index:1;transition:color .25s ease}
+.ms-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 8px 20px rgba(244,183,64,.25)}
+.ms-card:hover:before{opacity:1}
+.ms-card:hover>*{color:#fff !important}
+.ms-card-sym{font-size:2.2rem;line-height:1;color:var(--purple);transition:color .25s ease,transform .3s ease;margin-bottom:2px}
+.ms-card:hover .ms-card-sym{transform:scale(1.18) rotate(-6deg);color:#fff}
+.ms-card-sw{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--ink);font-weight:600;line-height:1.2}
+.ms-card-en{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.ms-card-dates{font-size:10.5px;color:var(--gold-deep);font-weight:600;margin-top:2px;letter-spacing:.02em}
 .ms-footer{text-align:center;padding:8px 30px 30px;position:relative;z-index:1}
 .ms-skip-btn{background:transparent;border:1.5px solid var(--hairline);color:var(--muted);padding:10px 24px;border-radius:50px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:all .2s;font-family:var(--sans)}
 .ms-skip-btn:hover{color:var(--ink);border-color:var(--ink-soft)}
+body.dark .ms-card{background:rgba(255,255,255,.06);border-color:rgba(244,183,64,.18)}
+body.dark .ms-card-sw{color:#fff}
+body.dark .ms-card-en{color:rgba(255,255,255,.55)}
+body.dark .ms-close{background:rgba(255,255,255,.10);color:#fff}
 @media(max-width:680px){
 .ms-grid{grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 18px 18px}
+.ms-card{padding:12px 4px}
+.ms-card-sym{font-size:1.9rem}
+.ms-card-sw{font-size:.95rem}
+.ms-card-dates{font-size:9.5px}
 .ms-header{padding:30px 20px 18px}
 .ms-badge-name{display:none}
 .my-sign-badge{padding:4px}
 }
-/* ============ ELITE HOMEPAGE TABS + LIVE SEARCH ============ */
 .hp-tabs{position:sticky;top:0;z-index:50;background:rgba(254,249,240,.92);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--hairline);margin:0 0 28px;box-shadow:0 4px 18px rgba(30,27,75,.06);transition:background .3s ease,border-color .3s ease}
 .hp-tabs-row{display:flex;align-items:center;gap:14px;padding:10px 0}
 .hp-tabs-row .hp-tabs-scroll{flex:1;padding:4px 0 4px 20px}
@@ -1044,9 +965,21 @@ body.uj-cookie-open .pwa-banner.show{bottom:168px}
 .hp-search::placeholder{color:var(--muted);font-style:italic}
 .hp-search-clear{position:absolute;right:10px;background:transparent;border:0;width:22px;height:22px;border-radius:50%;color:var(--muted);font-size:13px;cursor:pointer;display:none;align-items:center;justify-content:center;transition:all .2s ease}
 .hp-search-clear:hover{background:rgba(244,183,64,.18);color:var(--ink)}
+.hp-search-wrap.has-text .hp-search-clear{display:flex}
 .hp-search-meta{padding:0 20px 12px;font-size:12.5px;color:var(--ink-soft);font-family:var(--serif);font-style:italic;letter-spacing:.03em;display:none}
 .hp-search-meta.show{display:block;animation:hp-tab-fade .3s ease both}
 .hp-search-meta b{color:var(--gold-deep);font-style:normal;font-weight:700}
+.hp-search-meta .hp-meta-reset{margin-left:10px;background:transparent;border:1.5px solid var(--hairline);color:var(--muted);padding:3px 12px;border-radius:50px;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:all .2s ease;font-family:var(--sans)}
+.hp-search-meta .hp-meta-reset:hover{border-color:var(--gold);color:var(--gold-deep);background:rgba(244,183,64,.08)}
+.hp-tabs.searching .hp-tabs-scroll{opacity:.35;pointer-events:none;transition:opacity .25s ease}
+[data-tab-cat].hp-search-match{display:block !important;animation:hp-tab-fade .35s ease both}
+[data-tab-cat].hp-search-hidden{display:none !important}
+body.dark .hp-search-wrap{background:rgba(255,255,255,.05);border-color:rgba(244,183,64,.25)}
+body.dark .hp-search-wrap:focus-within{background:rgba(255,255,255,.10);box-shadow:0 4px 14px rgba(244,183,64,.20)}
+body.dark .hp-search{color:#fff}
+body.dark .hp-search::placeholder{color:rgba(255,255,255,.45)}
+body.dark .hp-search-meta{color:rgba(255,255,255,.65)}
+body.dark .hp-search-meta b{color:var(--gold-bright)}
 @media(max-width:880px){
 .hp-tabs-row{flex-direction:column;gap:8px;padding:8px 0 4px;align-items:stretch}
 .hp-tabs-row .hp-tabs-scroll{padding:0;width:100%}
@@ -1054,17 +987,33 @@ body.uj-cookie-open .pwa-banner.show{bottom:168px}
 .hp-search-wrap:focus-within{width:auto}
 .hp-search-meta{padding:0 16px 10px}
 }
+body.dark .hp-tabs{background:rgba(15,14,46,.92);border-bottom-color:rgba(232,228,243,.10);box-shadow:0 4px 18px rgba(0,0,0,.40)}
 .hp-tabs .container{padding:0}
 .hp-tabs-scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:14px 20px;align-items:center;justify-content:center;flex-wrap:wrap;scroll-behavior:smooth}
 .hp-tabs-scroll::-webkit-scrollbar{display:none}
+.hp-tab{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1.5px solid transparent;color:var(--ink-soft);padding:9px 16px;border-radius:50px;font-family:var(--sans);font-size:13.5px;font-weight:600;cursor:pointer;transition:all .28s cubic-bezier(.4,1.6,.6,1);letter-spacing:.02em;white-space:nowrap;flex-shrink:0;position:relative}
+.hp-tab:hover{background:rgba(244,183,64,.08);color:var(--ink);border-color:rgba(244,183,64,.25);transform:translateY(-1px)}
+.hp-tab.active{background:linear-gradient(135deg,var(--purple) 0%,var(--coral) 100%);color:#fff;box-shadow:0 6px 20px rgba(91,58,153,.32),0 0 0 1px rgba(244,183,64,.20);border-color:transparent;transform:translateY(-1px)}
+.hp-tab.active:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(91,58,153,.45),0 0 0 1px rgba(244,183,64,.30)}
+.hp-tab-emoji{font-size:17px;line-height:1;display:inline-block;transition:transform .3s ease}
+.hp-tab.active .hp-tab-emoji{transform:scale(1.18) rotate(-4deg)}
+.hp-tab-label{font-weight:600;letter-spacing:.01em}
+.hp-tab-count{display:inline-block;font-size:11px;color:rgba(255,255,255,.85);background:rgba(255,255,255,.22);border-radius:50px;padding:2px 8px;margin-left:2px;font-weight:700;letter-spacing:.04em;line-height:1.4}
+.hp-tab:not(.active) .hp-tab-count{background:rgba(244,183,64,.15);color:var(--gold-deep)}
+body.dark .hp-tab{color:var(--ink-soft)}
+body.dark .hp-tab:hover{background:rgba(244,183,64,.10);color:#fff}
+body.dark .hp-tab:not(.active) .hp-tab-count{color:var(--gold-bright)}
+[data-tab-cat]{animation:hp-tab-fade .4s ease both}
 @keyframes hp-tab-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:680px){
 .hp-tabs-scroll{justify-content:flex-start;flex-wrap:nowrap;padding:12px 16px;gap:4px}
+.hp-tab{padding:8px 12px;font-size:12.5px}
+.hp-tab-label{display:none}
+.hp-tab.active .hp-tab-label{display:inline}
+.hp-tab-emoji{font-size:19px}
 }
-/* ============ SAFETY NET: ensure grid items are visible even if JS observer fails ============ */
-.zodiac-card{opacity:1 !important}
-.zodiac-card:not(.in){transform:none}
-/* ============ RESPONSIVE ============ */
+.zodiac-card,.gem-card,.celeb-card,.astro-card,.tl-cell,.shadow-card,.dream-card,.cm-chakra,.cc-card,.bach-card,.med-mantra-pill,.rune-card{opacity:1 !important}
+.zodiac-card:not(.in),.gem-card:not(.in),.celeb-card:not(.in),.astro-card:not(.in),.tl-cell:not(.in),.shadow-card:not(.in){transform:none}
 @media(max-width:880px){
 .outer-container{flex-direction:column}
 #sidebar-container{width:100%}
@@ -1081,13 +1030,10 @@ body.uj-cookie-open .pwa-banner.show{bottom:168px}
 .wa-float{width:48px;height:48px;font-size:22px;left:18px;bottom:18px}
 .backTop{width:42px;height:42px;right:18px;bottom:18px}
 }
-/* Print */
 @media print{
-/* Hide all interactive / nav / sidebar elements when printing */
-.hamburger-section,#sidebar-container,.about-author,.comments-section,.backTop,.wa-float,#cookies-iki,#footer-wrapper,.navigation-runs,.skip-to-content,.hp-tabs,.tod-section,.nyl-section,.welcome-banner,.pwa-banner,.wa-cta,.ms-overlay,#search-flex,#overlay-id,.reading-progress,.label-container{display:none !important}
-/* Reset body to clean white */
-body{background:#fff !important;color:#000 !important;font-family:Georgia,'Times New Roman',serif !important;font-size:12pt;line-height:1.6}
-/* Dark-mode safety net: force any nested dark surface to white */
+.hamburger-section,#sidebar-container,.feed-share,.share-runs,.related-runs,.about-author,.comments-section,.backTop,.wa-float,#cookies-iki,#footer-wrapper,.navigation-runs,.skip-to-content,.hp-tabs,.tod-section,.nyl-section,.welcome-banner,.pwa-banner,.wa-cta,.ms-overlay,#search-flex,#overlay-id,.reading-progress,.share-top,.label-container{display:none !important}
+body,body.dark{background:#fff !important;color:#000 !important;font-family:Georgia,'Times New Roman',serif !important;font-size:12pt;line-height:1.6}
+body.dark *{background:#fff !important;background-image:none !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}
 .item-post,article.blog-post{box-shadow:none !important;border:0 !important;background:#fff !important;color:#000 !important;page-break-inside:avoid}
 .post-inner-area{padding:0 !important;max-width:none !important}
 .entry-title{color:#000 !important;font-size:24pt !important;margin:0 0 12pt !important;page-break-after:avoid}
@@ -1096,17 +1042,13 @@ body{background:#fff !important;color:#000 !important;font-family:Georgia,'Times
 .post-body a{color:#000 !important;text-decoration:underline}
 .post-body a:after{content:" ("attr(href)")";font-size:9pt;color:#555;word-break:break-all}
 .post-body img{max-width:100% !important;page-break-inside:avoid;break-inside:avoid}
-#breadcrumb,.post-times{font-size:10pt;color:#555 !important}
+#breadcrumb,.post-times,.post-author-times{font-size:10pt;color:#555 !important}
 .outer-container{display:block !important}
 #feed-view{flex:none !important;width:100% !important}
-/* Print header &#8212; site logo + URL */
 .post-inner-area:before{content:"unajimu.com \2014  Ramani ya Maisha Yako";display:block;text-align:center;font-size:10pt;color:#888;border-bottom:1px solid #ddd;padding-bottom:8pt;margin-bottom:16pt;letter-spacing:.04em;text-transform:uppercase}
 .post-inner-area:after{content:"Imeandikwa \00A9  Rakims Spiritual \2014  unajimu.com";display:block;text-align:center;font-size:9pt;color:#888;border-top:1px solid #ddd;padding-top:8pt;margin-top:20pt;letter-spacing:.03em}
 @page{margin:20mm}
 }
-/* ============ RAKIMS ZODIAC POST CSS ============ */
-/* hidden &#8212; labels are in widget */
-/* ============ AFTER-POST WASILIANA NASI CTA ============ */
 .post-wasiliana{margin:2.4em 0 1em;border-radius:20px;background:linear-gradient(135deg,#1e1b4b 0%,#3f2772 60%,#2d2654 100%);color:#fff;box-shadow:0 14px 36px rgba(30,27,75,.22);overflow:hidden;position:relative}
 .post-wasiliana::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#f4b740 0%,#ffd76e 50%,#f4b740 100%)}
 .post-wasiliana .pw-inner{padding:26px 28px}
@@ -1123,30 +1065,87 @@ body{background:#fff !important;color:#000 !important;font-family:Georgia,'Times
 .post-wasiliana .pw-text{font-size:13.5px;line-height:1.4}
 .post-wasiliana .pw-text strong{display:block;color:#fff;font-size:14.5px;margin-bottom:2px;letter-spacing:.01em}
 @media(max-width:640px){.post-wasiliana{margin:1.6em 0 .5em}.post-wasiliana .pw-inner{padding:20px 18px}.post-wasiliana .pw-heading h3{font-size:1.2rem}.post-wasiliana .pw-actions{grid-template-columns:1fr;gap:10px}.post-wasiliana .pw-btn,.post-wasiliana .pw-loc{padding:12px 14px}}
-/* === Fallback image styling for posts with no featuredImage === */
 .snip-thumbnail-fallback{filter:brightness(.75) saturate(1.15);object-position:center}
 .snip-thumbnail-fallback + *,.post-filter-link:has(.snip-thumbnail-fallback){position:relative}
-/* ============ MAKALA ZA HIVI KARIBUNI &#8212; HOMEPAGE RECENT GRID ============ */
 @keyframes mhkShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-@media(max-width:640px){}
-/* ============ END MAKALA ZA HIVI KARIBUNI ============ */
-/* === RELATED-POSTS VISIBILITY TOGGLE === */
-/* Related-posts is hidden by default until you've published enough
-posts that internal links no longer 404. When ready to show them:
-change `display:none` below to `display:block` (1 char change).
-To hide site-wide again later, flip it back. */
-/* === END VISIBILITY TOGGLE === */
-/* ============ PATCH 6A: HOMEPAGE TOOL SCOPING ============
-Hides 60+ tool sections on homepage so users see only the
-6 popular tools. Tools remain in DOM (kept for SEO + anchor
-reveal). Half-built tools hidden everywhere until JS ships. */
-/* Hide all tool sections on homepage */
-/* Click-to-reveal: when card sets `show-X` class on body, show that one tool */
+.unajimu-related-posts{display:none}
+body.is-home .nak-section,
+body.is-home .cz-section,
+body.is-home .ic-section,
+body.is-home .tod-section,
+body.is-home .hp-tabs,
+body.is-home .bc-section,
+body.is-home .ruler-section,
+body.is-home .avatar-section,
+body.is-home .past-section,
+body.is-home .deity-section,
+body.is-home .soulage-section,
+body.is-home .num-section,
+body.is-home .angel-section,
+body.is-home .dharma-section,
+body.is-home .mission-section,
+body.is-home .karma-section,
+body.is-home .gem-section,
+body.is-home .celeb-section,
+body.is-home .monthly-section,
+body.is-home .bday-section,
+body.is-home .sf-section,
+body.is-home .compat-section,
+body.is-home .soul-section,
+body.is-home .houses-section,
+body.is-home .kr-section,
+body.is-home .timeline-section,
+body.is-home .friend-section,
+body.is-home .bm-section,
+body.is-home .moon-section,
+body.is-home .ritual-section,
+body.is-home .lr-section,
+body.is-home .sched-section,
+body.is-home .mp-section,
+body.is-home .astro-section,
+body.is-home .ecl-section,
+body.is-home .trans-section,
+body.is-home .tarot-section,
+body.is-home .ats-section,
+body.is-home .cgrid-section,
+body.is-home .rune-section,
+body.is-home .dream-section,
+body.is-home .an-section,
+body.is-home .td-section,
+body.is-home .spr-section,
+body.is-home .nm-section,
+body.is-home .pd-section,
+body.is-home .dosha-section,
+body.is-home .aura-section,
+body.is-home .sh-section,
+body.is-home .journal-section,
+body.is-home .mood-section,
+body.is-home .shadow-section,
+body.is-home .bach-section,
+body.is-home .chakra-section,
+body.is-home .cc-section,
+body.is-home .chant-section,
+body.is-home .med-section,
+body.is-home .mt-section,
+body.is-home .yoga-section,
+body.is-home .cm-section,
+body.is-home .kund-section,
+body.is-home .grat-section,
+body.is-home .manif-section,
+body.is-home .track-section,
+body.is-home .sync-section,
+body.is-home .archive-section,
+body.is-home .prayer-section,
+body.is-home .snap-section,
+body.is-home .aff-section{
+display:none !important;
+content-visibility:hidden;
+contain-intrinsic-size:0 200px;
+}
 @keyframes ht6-reveal{
 from{opacity:0;transform:translateY(12px)}
 to{opacity:1;transform:translateY(0)}
 }
-/* === Zana Maarufu (6-card grid) === */
 .home-tools-6{padding:48px 16px;background:var(--cream-warm)}
 .home-tools-6 .container{max-width:1100px;margin:0 auto}
 .ht6-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 16px;background:#fff;border-radius:14px;border:1px solid var(--hairline);box-shadow:0 4px 14px rgba(30,27,75,.06);text-decoration:none;color:inherit;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;min-height:120px}
@@ -1160,22 +1159,17 @@ to{opacity:1;transform:translateY(0)}
 .ht6-card h3{font-size:13.5px}
 .ht6-card p{font-size:11.5px}
 }
-/* ============ END PATCH 6A ============ */
-/* ============ HOMEPAGE SECTION TWEAKS ============
-NOTE: section ORDER is controlled by physical HTML position, not flex.
-This block only handles visibility (not layout/ordering). */
-/* Nyota 12 cards stay visible on homepage */
-/* Hide the bottom Blog widget post grid on homepage (avoid duplicate latest-posts) */
-/* Hide the redundant blog-feed + sidebar block on homepage.
-The homepage has its own sections (hero, mhk-recent, etc.) and the
-footer covers the sidebar links &#8212; so #center-container would only
-show an empty feed column + duplicate sidebar (the empty white space). */
-/* "View all tools" mode &#8212; triggered from Zana hub */
-/* ============ END HOMEPAGE SECTION TWEAKS ============ */
-/* ============ TOP UTILITY MENU (5-item professional row) ============ */
+body.is-home .zodiac-section{display:block !important;content-visibility:visible}
+body.is-home .post-filter-wrap,
+body.is-home #blog-pager-ok,
+body.is-home .blog-pager{display:none !important}
+body.is-home #center-container{display:none !important}
+body.is-home.show-all-tools [class*='-section']{
+display:block !important;
+content-visibility:visible !important;
+}
 .nav1{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0;align-items:center}
 .nav1 > li{position:relative;display:flex;align-items:center}
-/* Vertical separator between items (professional list look) */
 .nav1 > li:not(:last-child)::after{
 content:"";
 display:inline-block;
@@ -1184,7 +1178,8 @@ height:12px;
 background:rgba(124,93,182,.25);
 margin:0 2px;
 }
-.nav1 > li > a{
+.nav1 > li > a,
+.nav1 > li > .top-more-btn{
 display:inline-flex;align-items:center;gap:4px;
 padding:6px 14px;
 color:var(--muted);text-decoration:none;
@@ -1193,24 +1188,57 @@ border-radius:6px;
 transition:color .2s ease,background .2s ease;
 white-space:nowrap;
 }
-.nav1 > li > a:hover{
+.nav1 > li > a:hover,
+.nav1 > li > .top-more-btn:hover,
+.nav1 > li > .top-more-btn[aria-expanded='true']{
 color:var(--gold);
 background:rgba(244,183,64,.08);
+}
+.top-more-btn{background:transparent;border:0;cursor:pointer;font-family:inherit}
+.top-more-btn span{font-size:9px;line-height:1;margin-top:1px;transition:transform .25s ease}
+.top-more.is-open .top-more-btn span{transform:rotate(180deg)}
+.top-more-menu{
+display:none;
+position:absolute;top:calc(100% + 4px);right:0;
+min-width:200px;
+background:#fff;
+border:1px solid var(--hairline);
+border-radius:10px;
+box-shadow:0 12px 32px rgba(30,27,75,.15);
+padding:6px;
+z-index:200;
+list-style:none;margin:0;
+animation:topMoreFadeIn .2s ease-out;
 }
 @keyframes topMoreFadeIn{
 from{opacity:0;transform:translateY(-6px)}
 to{opacity:1;transform:translateY(0)}
 }
+.top-more.is-open .top-more-menu{display:block}
+.top-more-menu li{margin:0}
+.top-more-menu a{
+display:block;padding:9px 14px;
+color:var(--ink);text-decoration:none;
+font-size:13px;
+border-radius:6px;
+transition:background .15s ease,color .15s ease;
+}
+.top-more-menu a:hover,.top-more-menu a:focus{
+background:var(--cream-warm);
+color:var(--purple);
+outline:none;
+}
+.top-more-menu a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 @media(max-width:880px){
-.nav1 > li > a{padding:6px 10px;font-size:12.5px}
+.nav1 > li > a,
+.nav1 > li > .top-more-btn{padding:6px 10px;font-size:12.5px}
 .nav1 > li:not(:last-child)::after{height:11px;margin:0}
 }
-/* Mobile: convert utility links to neat pills so wrapping looks intentional */
 @media(max-width:640px){
 .nav1{justify-content:center;gap:7px 8px;padding:4px 4px 6px}
-/* Drop the vertical separators &#8212; pills carry the visual structure now */
 .nav1 > li:not(:last-child)::after{display:none}
-.nav1 > li > a{
+.nav1 > li > a,
+.nav1 > li > .top-more-btn{
 padding:6px 13px;
 font-size:11.5px;
 font-weight:600;
@@ -1226,6 +1254,8 @@ background:rgba(244,183,64,.16);
 border-color:rgba(244,183,64,.45);
 color:var(--purple);
 }
+.top-more-menu{right:auto;left:50%;transform:translateX(-50%);min-width:170px}
+.top-more.is-open .top-more-menu{transform:translateX(-50%)}
 @keyframes topMoreFadeIn{
 from{opacity:0;transform:translate(-50%,-6px)}
 to{opacity:1;transform:translate(-50%,0)}
@@ -1235,11 +1265,6 @@ to{opacity:1;transform:translate(-50%,0)}
 .nav1{gap:6px 6px}
 .nav1 > li > a{padding:5px 10px;font-size:11px}
 }
-/* ============ END TOP UTILITY MENU ============ */
-/* ============ FORCE LEFT-ALIGN ON POST PARAGRAPHS ============
-Older posts often have inline style="text-align: justify;" which
-creates ugly word-spacing gaps on mobile (and narrow desktop).
-Force left-align unless explicitly center-aligned by the author. */
 .post-body p,.post-body li,.post-body div,
 .entry-content p,.entry-content li,.entry-content div,
 #postBody p,#postBody li{
@@ -1248,25 +1273,22 @@ text-justify:inter-word;
 word-spacing:normal !important;
 hyphens:none;
 }
-/* Preserve intentional centered content (figures, image captions, custom centers) */
-
-.post-body .center{
+.post-body p[align="center"],
+.post-body div[align="center"],
+.post-body p[style*="text-align: center"],
+.post-body p[style*="text-align:center"],
+.post-body div[style*="text-align: center"],
+.post-body div[style*="text-align:center"],
+.post-body .center,.post-body figure{
 text-align:center !important;
 }
-/* Preserve intentional right-align */
-/* ============ END LEFT-ALIGN FORCE ============ */
-/* ============ UNAJIMU COPY LOCK (Balanced) ============
-Discourages casual copying / right-click image download.
-Forms / inputs / textareas remain fully functional. */
-/* Disable image dragging globally */
 img{
 -webkit-user-drag:none;
 user-drag:none;
 -webkit-touch-callout:none;
 }
-/* Disable text selection on post bodies & generated content (but allow on
-inputs, textareas, search, code blocks, and any element marked .copy-allow) */
-.post-body,.entry-content,.post-wasiliana,.mhk-recent,.welcome-banner,.zodiac-grid,
+.post-body,.entry-content,.related-posts,.post-wasiliana,
+.unajimu-related-posts,.mhk-recent,.welcome-banner,.zodiac-grid,
 .tod-section,.nyl-section,.bd-section{
 -webkit-user-select:none;
 -moz-user-select:none;
@@ -1274,21 +1296,32 @@ inputs, textareas, search, code blocks, and any element marked .copy-allow) */
 user-select:none;
 -webkit-tap-highlight-color:transparent;
 }
-/* Allow selection in legitimate places */
-input,select,
-.search-input{
+input,textarea,select,
+.search-input,.bdm-input,
+[contenteditable="true"],
+pre,code,
+.copy-allow,.copy-allow *{
 -webkit-user-select:auto !important;
 -moz-user-select:auto !important;
 -ms-user-select:auto !important;
 user-select:auto !important;
 -webkit-touch-callout:default !important;
 }
-/* Toast notification UI */
-/* === END UNAJIMU COPY LOCK === */
-/* === HIDE INLINE LEGACY CONTACT BLOCKS (scoped &#8212; never hide post wrapper) === */
-/* Only hide <p> tags whose ONLY child is a contact link &#8212; i.e. small contact
-lines like "<p>Email: <a mailto>...</a></p>". Avoids matching the whole post
-wrapper which often contains nested contact paragraphs. */
+.cl-toast{
+position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+background:linear-gradient(135deg,#1e1b4b 0%,#3f2772 100%);
+color:#fff;padding:12px 22px;border-radius:30px;
+font-size:14px;font-weight:500;
+box-shadow:0 12px 30px rgba(30,27,75,.35);
+z-index:99999;opacity:0;pointer-events:none;
+transition:opacity .25s ease,transform .25s ease;
+border:1px solid rgba(244,183,64,.4);
+max-width:90vw;text-align:center;
+display:flex;align-items:center;gap:8px;
+}
+.cl-toast.cl-show{opacity:1;transform:translateX(-50%) translateY(0)}
+.cl-toast::before{content:"\1F512";font-size:16px}
+@media(max-width:640px){.cl-toast{font-size:12.5px;padding:10px 18px;bottom:18px}}
 .post-body p:has(>a[href*="mailto:rakims" i]):not(:has(p,h1,h2,h3,h4,div,ul,table)),
 .post-body p:has(>a[href*="mailto:Rakims"]):not(:has(p,h1,h2,h3,h4,div,ul,table)),
 .post-body p:has(>a[href*="mailto:mnajimu"]):not(:has(p,h1,h2,h3,h4,div,ul,table)),
@@ -1298,11 +1331,6 @@ wrapper which often contains nested contact paragraphs. */
 .post-body p:has(>a[href*="wa.me/message"]):not(:has(p,h1,h2,h3,h4,div,ul,table)){
 display:none !important;
 }
-/* === END HIDE INLINE LEGACY CONTACT BLOCKS === */
-/* &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;
-APP TEASER SYSTEM &#8212; Premium tool-to-app migration
-&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; */
-/* &#9472;&#9472; Base teaser card &#9472;&#9472; */
 .app-teaser-section{
 position:relative;
 overflow:hidden;
@@ -1331,7 +1359,6 @@ position:relative;z-index:1;
 max-width:480px;margin:0 auto;
 text-align:center;padding:36px 24px;
 }
-/* &#9472;&#9472; Teaser icon &#9472;&#9472; */
 .at-icon{
 width:72px;height:72px;
 border-radius:50%;
@@ -1349,7 +1376,6 @@ animation:atPulse 3s ease-in-out infinite;
 0%,100%{transform:scale(1);opacity:.5}
 50%{transform:scale(1.1);opacity:0}
 }
-/* &#9472;&#9472; Category color themes &#9472;&#9472; */
 .at-cat-nyota .at-icon{background:linear-gradient(135deg,rgba(255,200,87,.2),rgba(244,183,64,.1))}
 .at-cat-mahusiano .at-icon{background:linear-gradient(135deg,rgba(232,90,79,.2),rgba(255,107,107,.1))}
 .at-cat-utabiri .at-icon{background:linear-gradient(135deg,rgba(160,143,212,.2),rgba(139,92,246,.1))}
@@ -1364,12 +1390,9 @@ animation:atPulse 3s ease-in-out infinite;
 .at-cat-mwezi{border-color:rgba(147,197,253,.15)}
 .at-cat-nafsi{border-color:rgba(251,191,36,.15)}
 .at-cat-zawadi{border-color:rgba(244,114,182,.15)}
-/* &#9472;&#9472; Teaser typography &#9472;&#9472; */
 .at-title{color:#ffc857;font-size:1.35rem;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
 .at-subtitle{color:rgba(255,255,255,.5);font-size:.8rem;margin:0 0 14px;text-transform:uppercase;letter-spacing:.08em}
 .at-desc{color:rgba(255,255,255,.72);font-size:.92rem;line-height:1.6;margin:0 0 22px}
-.at-desc strong{color:rgba(255,255,255,.92)}
-/* &#9472;&#9472; Download button &#9472;&#9472; */
 .at-btn{
 display:inline-flex;align-items:center;gap:8px;
 background:linear-gradient(135deg,#ffc857,#f4b740);
@@ -1383,9 +1406,7 @@ box-shadow:0 4px 15px rgba(255,200,87,.25);
 transform:translateY(-2px);
 box-shadow:0 6px 25px rgba(255,200,87,.4);
 }
-.at-btn svg{width:20px;height:20px;fill:currentColor}
 .at-store-note{color:rgba(255,255,255,.35);font-size:.75rem;margin-top:12px}
-/* &#9472;&#9472; App Download Hero Banner &#9472;&#9472; */
 .app-dl-hero{
 position:relative;overflow:hidden;
 background:linear-gradient(135deg,#1e1b4b 0%,#312e81 40%,#1e1b4b 100%);
@@ -1404,7 +1425,6 @@ background:radial-gradient(ellipse at 50% 0%,rgba(255,200,87,.08),transparent 70
 0%,100%{box-shadow:0 4px 15px rgba(255,200,87,.25)}
 50%{box-shadow:0 6px 35px rgba(255,200,87,.5)}
 }
-/* &#9472;&#9472; Floating download FAB &#9472;&#9472; */
 .app-fab{
 position:fixed;bottom:20px;right:20px;z-index:9999;
 display:flex;align-items:center;gap:8px;
@@ -1434,7 +1454,6 @@ opacity:0;transition:opacity .2s;
 60%{transform:translateY(-8px);opacity:1}
 100%{transform:translateY(0)}
 }
-/* &#9472;&#9472; Footer app section &#9472;&#9472; */
 .app-footer-section{
 background:linear-gradient(180deg,rgba(30,27,75,.98),rgba(15,13,40,1));
 padding:48px 20px;text-align:center;
@@ -1453,11 +1472,3 @@ border-radius:10px;padding:10px 16px;
 color:rgba(255,255,255,.7);font-size:.82rem;
 }
 .app-footer-feat span{margin-right:6px}
-/* &#9472;&#9472; Hide teasers on article/inner pages &#9472;&#9472; */
-.item-view .app-teaser-section,
-.item-view .app-dl-hero,
-.item-view .home-tools-6{display:none}
-/* &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;
-END APP TEASER SYSTEM
-&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; */
-
